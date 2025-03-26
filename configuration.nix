@@ -32,7 +32,21 @@ in
     options = "--delete-older-than 1d";
   };
 
-  # Enable Flakes
+  # Send updates to github
+  system.activationScripts = {
+    text =
+      ''
+      #!/usr/bin/env bash
+      GIT=${pkgs.git}/bin/git
+
+      generation_number="$(readlink /nix/var/nix/profiles/system | grep -o "[0-9]*")"
+      commit_message="Built Generation $generation_number"
+      $GIT -C /etc/nixos add .
+     $GIT -C /etc/nixos commit -m "$commit_message"
+     $GIT -C /etc/nixos push origin master
+
+      '';
+  };
 
   networking.hostName = "nixos";
 
@@ -78,6 +92,8 @@ in
     allowUnfree = true;
   };
 
+
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = [
@@ -111,8 +127,8 @@ in
     pkgs.unzip
     pkgs.fanctl
     pkgs.displaylink
-    #pkgs.wlroots_0_18
-    #pkgs.xwayland
+    pkgs.git
+    pkgs.gh
     pkgs.xorg.xrandr
 
     # Browsers
@@ -274,7 +290,6 @@ in
     #fontconfig.defaultFonts.monospace = ["sansSerif" "serif"];
     packages = with pkgs; [
       font-awesome
-      terminus-nerdfont
       nerdfonts
       noto-fonts
       noto-fonts-cjk-sans
