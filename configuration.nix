@@ -33,20 +33,6 @@ in
   };
 
   # Send updates to github
-  system.activationScripts = {
-    text =
-      ''
-      #!/usr/bin/env bash
-      GIT=${pkgs.git}/bin/git
-
-      generation_number="$(readlink /nix/var/nix/profiles/system | grep -o "[0-9]*")"
-      commit_message="Built Generation $generation_number"
-      $GIT -C /etc/nixos add .
-     $GIT -C /etc/nixos commit -m "$commit_message"
-     $GIT -C /etc/nixos push origin master
-
-      '';
-  };
 
   networking.hostName = "nixos";
 
@@ -97,7 +83,7 @@ in
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = [
-   
+
     # Background Processes
 
     # Hyprland
@@ -129,7 +115,10 @@ in
     pkgs.displaylink
     pkgs.git
     pkgs.gh
+    pkgs.nwg-look
+    pkgs.gtk3
     pkgs.xorg.xrandr
+    pkgs.photoqt
 
     # Browsers
     pkgs.firefox
@@ -149,6 +138,7 @@ in
     pkgs.monitor
     pkgs.pdfstudioviewer
     pkgs.github-desktop
+    pkgs.slack
 
     # Proton compatability
     pkgs.protonplus
@@ -159,7 +149,7 @@ in
     pkgs.unixtools.xxd
     pkgs.xorg.xwininfo
     pkgs.steamtinkerlaunch
-    
+
     # Keyboard modifiication
     pkgs.usbutils
     pkgs.usbview
@@ -179,7 +169,7 @@ in
 
 
   # All my programs
-  
+
   # anime
   nix.settings = {
     substituters = [ "https://ezkea.cachix.org" ];
@@ -296,8 +286,10 @@ in
       noto-fonts-emoji
       corefonts
       cantarell-fonts
-    ];    
+    ];
   };
+  # Cursor
+
 
   system.stateVersion = "24.11";
 }
