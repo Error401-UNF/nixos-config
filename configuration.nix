@@ -5,6 +5,28 @@
 { config, lib, pkgs, ... }:
 let
   aagl = import (builtins.fetchTarball "https://github.com/ezKEa/aagl-gtk-on-nix/archive/release-24.11.tar.gz");
+  krisp-patcher =
+    pkgs.writers.writePython3Bin "krisp-patcher"
+      {
+        libraries = with pkgs.python3Packages; [
+          capstone
+          pyelftools
+        ];
+        flakeIgnore = [
+          "E501" # line too long (82 > 79 characters)
+          "F403" # 'from module import *' used; unable to detect undefined names
+          "F405" # name may be undefined, or defined from star imports: module
+        ];
+      }
+      (
+        builtins.readFile (
+          pkgs.fetchurl {
+            url = "https://pastebin.com/raw/8tQDsMVd";
+            sha256 = "sha256-IdXv0MfRG1/1pAAwHLS2+1NESFEz2uXrbSdvU9OvdJ8=";
+          }
+        )
+      );
+
 in
 {
   imports =
@@ -22,6 +44,7 @@ in
   boot.loader.grub =  {
     efiSupport = true;
   };
+  boot.growPartition = true;
   boot.initrd.kernelModules = [ "amdgpu" ];
   boot.supportedFilesystems = [ "ntfs" ];
 
@@ -34,11 +57,16 @@ in
 
   # Send updates to github
 
+
+
   networking.hostName = "nixos";
 
 
   # Enable networking
   networking.networkmanager.enable = true;
+  #networking.wireless.enable = true;
+  #networking.networkmanager.unmanaged = ["Wired"];
+
 
   # Set your time zone.
   services.automatic-timezoned.enable = true;
@@ -82,88 +110,112 @@ in
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-  environment.systemPackages = [
+  environment.systemPackages = with pkgs; [
 
     # Background Processes
 
     # Hyprland
-    pkgs.waybar
-    pkgs.dunst
-    pkgs.rofi-wayland
-    pkgs.networkmanagerapplet
-    pkgs.hyprpaper
-    pkgs.pulseaudio
-    pkgs.pavucontrol
-    pkgs.hyprlock
-    pkgs.wl-clipboard
-    pkgs.bluez
-    pkgs.ntfs3g
-    pkgs.udisks
+    waybar
+    dunst
+    rofi-wayland
+    #pkgs.networkmanagerapplet
+    hyprpaper
+    pulseaudio
+    pavucontrol
+    hyprlock
+    bluez
+    #pkgs.ntfs3g
+    #pkgs.udisks
 
-    # Command line
-    pkgs.kitty
+    # Terminal Emulator
+    kitty
+    lolcat
+    neofetch
 
-    pkgs.blueman
-    pkgs.xfce.thunar
-    pkgs.kdePackages.kate
-    pkgs.gvfs
-    pkgs.xfce.thunar-volman
-    pkgs.xfce.thunar-archive-plugin
-    pkgs.playerctl
-    pkgs.unzip
-    pkgs.fanctl
-    pkgs.displaylink
-    pkgs.git
-    pkgs.gh
-    pkgs.nwg-look
-    pkgs.gtk3
-    pkgs.xorg.xrandr
-    pkgs.photoqt
+    # Bluetooth
+    blueman
+
+    # File Manager
+    xfce.thunar
+    xfce.thunar-volman
+    xfce.thunar-archive-plugin
+    #pkgs.gvfs
+    unzip
+
+    # File Editors
+    kdePackages.kate
+    obsidian
+
+    # Audio Contol
+    playerctl
+    spotify
+
+    # Github
+    github-desktop
+    git
+    gh
+
+    # Display Detection and Control
+    xorg.xrandr
+    brillo
+    pkgs.lact # AMDGPU Controller
+
+    # Media loader
+    photoqt
+    pdfstudioviewer
+
+    # System monitor
+    monitor
 
     # Browsers
-    pkgs.firefox
-    pkgs.librewolf
+    firefox
 
-
-    # Things i actually use
-    (pkgs.discord.override {
-      withOpenASAR = true;
+    # Discord
+    (discord.override {
       withVencord = true;
     })
-    pkgs.vscode
-    pkgs.obsidian
-    pkgs.spotify
-    pkgs.fanctl
-    pkgs.gscreenshot
-    pkgs.monitor
-    pkgs.pdfstudioviewer
-    pkgs.github-desktop
-    pkgs.slack
+    krisp-patcher
+
+    # Vscode
+    vscode
+    vscode.fhs
+    vscode-extensions.rust-lang.rust-analyzer
+
+    # Office
+    libreoffice
+    hunspell
+
+    # Screenshot util
+    gscreenshot
+
+    # fingerprint
+    fprintd
+
+    # School Required system
+    slack
 
     # Proton compatability
-    pkgs.protonplus
-    pkgs.git
-    pkgs.yad
-    pkgs.unzip
-    pkgs.xdotool
-    pkgs.unixtools.xxd
-    pkgs.xorg.xwininfo
-    pkgs.steamtinkerlaunch
-
-    # Keyboard modifiication
-    pkgs.usbutils
-    pkgs.usbview
+    protonplus
+    yad
+    xdotool
+    unixtools.xxd
+    xorg.xwininfo
+    steamtinkerlaunch
 
     # Anime Games
-    pkgs.wineWowPackages.stable
-    pkgs.wine64
+    wineWowPackages.stable
+    wine64
 
     # Rust
-    pkgs.rustup
-    pkgs.cargo
+    rustup
+    cargo
+
+    # R
+    rstudio
+    R
 
     # Calender
-    pkgs.gnome-calendar
+    gnome-calendar
 
   ];
 
@@ -172,16 +224,10 @@ in
 
   # anime
   nix.settings = {
-    substituters = [ "https://ezkea.cachix.org" ];
-    trusted-public-keys = [ "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI=" ];
+    #substituters = [ "https://ezkea.cachix.org" ];
+    #trusted-public-keys = [ "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI=" ];
     experimental-features = [ "nix-command" "flakes" ];
   };
-  #programs.anime-game-launcher = {
-  #  enable = true;
-  #  package = aagl.anime-game-launcher; # for non-flakes
-  #  #package = inputs.aagl.packages.x86_64-linux.anime-game-launcher; # for flakes
-  #};
-
   programs.honkers-railway-launcher = {
     enable = true;
     package = aagl.honkers-railway-launcher;
@@ -194,6 +240,9 @@ in
     enable = true;
     package = aagl.sleepy-launcher;
   };
+  environment.variables = {
+    GSK_RENDERER = "opengl";
+};
 
 
   # Drivers
@@ -201,24 +250,33 @@ in
     enable = true;
     videoDrivers = ["amdgpu" "displaylink" "modesetting"];
   };
-  services.xserver.displayManager.sessionCommands = ''
-    ${lib.getBin pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource 2 0
-  '';
+  #services.xserver.displayManager.sessionCommands = ''
+  #  ${lib.getBin pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource 2 0
+  #'';
 
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
   services.devmon.enable = true;
   security.polkit.enable = true;
+  #environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Hardware
   hardware = {
     # gpu things
-    graphics.enable = true;
-    #amdgpu = {
-    #  amdvlk.enable = true;
-    #  opencl.enable = true;
-    #  initrd.enable = true;
-    #};
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+      extraPackages = [pkgs.amdvlk];
+    };
+
+    amdgpu = {
+      amdvlk = {
+        enable = true;
+        support32Bit.enable = true;
+      };
+      initrd.enable = true;
+      opencl.enable = true;
+    };
 
     # Everything else
     bluetooth = {
@@ -228,12 +286,50 @@ in
     steam-hardware.enable = true;
   };
 
+  # cpu limitations
+  services.power-profiles-daemon.enable = false;
+  services.tlp = {
+    enable = true;
+    settings = {
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+
+      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+
+      CPU_MIN_PERF_ON_AC = 0;
+      CPU_MAX_PERF_ON_AC = 100;
+      CPU_MIN_PERF_ON_BAT = 0;
+      CPU_MAX_PERF_ON_BAT = 20;
+
+      CPU_BOOST_ON_AC=1;
+      CPU_BOOST_ON_BAT=0;
+    };
+  };
+
+  # Screen brightness
+  #programs.light.enable = true;
+
+  # fingerprint
+  services.fprintd.enable = true;
+  systemd.services.fprintd = {
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig.Type = "simple";
+  };
+
+  # injecting lactd into amd gpu
+  systemd.packages = with pkgs; [ lact ];
+  systemd.services.lactd.wantedBy = ["multi-user.target"];
+
   # hyperland
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
   };
+
+  # Firefox opengl fix
   programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
+
 
   # autoLogin
   services.displayManager.autoLogin = {
@@ -244,26 +340,26 @@ in
   #Calender
   programs.dconf.enable = true;
   services.gnome.evolution-data-server.enable = true;
-  # optional to use google/nextcloud calendar
   services.gnome.gnome-online-accounts.enable = true;
-  # optional to use google/nextcloud calendar
   services.gnome.gnome-keyring.enable = true;
 
-  # Disks
-    # Thunar
+  # Thunar plugin connecting
   programs.thunar.plugins = with pkgs.xfce; [
     thunar-archive-plugin
     thunar-volman
   ];
-  programs.xfconf.enable = true;
+
+  # disk mangment progrems
+  #programs.xfconf.enable = true;
   programs.file-roller.enable = true;
   services.gvfs.enable = true;
+  services.udisks2.enable = true;
 
   # Virtuilization
-  services.udisks2.enable = true;
-  virtualisation.virtualbox.host.enable = true;
-  virtualisation.virtualbox.guest.enable = true;
-  virtualisation.virtualbox.host.enableExtensionPack = true;
+  #virtualisation.virtualbox.host.enable = true;
+  #virtualisation.virtualbox.guest.enable = true;
+  #virtualisation.virtualbox.host.enableExtensionPack = true;
+
   # Steam
   programs.steam = {
     enable = true;
@@ -271,6 +367,7 @@ in
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
   };
+
 
   # Fonts
   fonts = {
@@ -288,8 +385,6 @@ in
       cantarell-fonts
     ];
   };
-  # Cursor
-
 
   system.stateVersion = "24.11";
 }
