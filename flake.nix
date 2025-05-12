@@ -8,9 +8,10 @@
             url = "github:nix-community/home-manager/0b491b460f52e87e23eb17bbf59c6ae64b7664c1";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+        nixos-hardware.url = "github:NixOS/nixos-hardware";
     };
 
-    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, ... }@inputs:
+    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nixos-hardware, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -21,17 +22,21 @@
         nixosConfigurations.nixos-personal = lib.nixosSystem {
                 inherit system;
                 modules = [
-                    ./system/configuration.nix
+                    ./configuration.nix
+                    ./modules
+                    home-manager.nixosModules.home-manager
+                    nixos-hardware.nixosModules.framework-16-7040-amd
                 ];
                 specialArgs = {
                     inherit pkgs-unstable;
+                    inherit inputs;
                 };
         };
 
         homeConfigurations = {
             aaronb = home-manager.lib.homeManagerConfiguration {
                 inherit pkgs;
-                modules = [ ./home ];
+                modules = [ ./home.nix ];
                 extraSpecialArgs = {
                     inherit pkgs-unstable;
                     inherit inputs;

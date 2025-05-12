@@ -1,6 +1,9 @@
 { ... }:
 let
-  aagl = import (builtins.fetchTarball "https://github.com/ezKEa/aagl-gtk-on-nix/archive/release-24.11.tar.gz");
+  aagl = import (builtins.fetchTarball {
+  url = "https://github.com/ezKEa/aagl-gtk-on-nix/archive/release-24.11.tar.gz";
+  sha256 = "02k1w1820n5vnwlxqybvj9yckd3k2yvbjngl8nfg48lc9xq7jzvz";
+});
 in
 {
     imports =[
