@@ -61,7 +61,7 @@
     # Drivers
     services.xserver = {
         enable = true;
-        videoDrivers = ["amdgpu" "displaylink" "modesetting"];
+        videoDrivers = ["amdgpu" "modesetting"];
     };
 
     services.displayManager.sddm.enable = true;

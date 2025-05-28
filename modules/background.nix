@@ -87,8 +87,5 @@
         wineWowPackages.stable
         winetricks
         protontricks
-
-        # Making discord rpc work
-        arrpc
     ];
 }
