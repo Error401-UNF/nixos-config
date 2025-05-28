@@ -1,19 +1,29 @@
 
-{  pkgs, inputs, ...}: {
-    home.stateVersion = "24.11";
-    home.username = "aaronb";
-    home.homeDirectory = builtins.getEnv "HOME";
+{ pkgs, inputs, ...}: {
+  home.stateVersion = "24.11";
+  home.username = "aaronb";
+  home.homeDirectory = builtins.getEnv "HOME";
 
-
-    # cursor
-    #home.file.".icons/default".source = "${pkgs.vanilla-dmz}/share/icons/Vanilla-DMZ";
-
-
-    programs.bash = {
-      enable = true;
-      bashrcExtra = ''
-        . ~/oldbashrc/.bashrc
-      '';
+  systemd.user.services.home-manager = {
+    Unit = {
+      Description = "Home Manager environment activation";
+      After = [ "graphical-session.target" ]; # Keep this
     };
-    home.packages = [ pkgs.atool pkgs.httpie ];
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.home-manager}/bin/home-manager switch";
+    };
+    Install = {
+      WantedBy = [ "desktop.target" ]; # Changed this
+    };
+  };
+
+  programs.bash = {
+    enable = true;
+    bashrcExtra = ''
+      . ~/oldbashrc/.bashrc
+    '';
+  };
+  home.packages = [ pkgs.atool pkgs.httpie ];
 }

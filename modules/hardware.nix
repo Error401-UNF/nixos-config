@@ -69,7 +69,7 @@
     services.devmon.enable = true;
     security.polkit.enable = true;
     programs.nix-ld.enable = true;
-    #environment.sessionVariables.NIXOS_OZONE_WL = "1";
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     # Set your time zone.
     services.automatic-timezoned.enable = true;

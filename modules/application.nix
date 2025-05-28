@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 {
-    # all programs with gui.s
+    # all programs with gui's
     environment.systemPackages = with pkgs; [
         # Programing
         vscode
@@ -10,6 +10,7 @@
         # Development and notes
         kdePackages.kate
         obsidian
+        neovim
 
         # Waybar
         waybar
@@ -49,8 +50,10 @@
 
         # Discord
         (discord.override {
-        withVencord = true;
+            withVencord = true;
         })
+        #discord
+        vesktop
 
         # Proton compatability
         protonplus

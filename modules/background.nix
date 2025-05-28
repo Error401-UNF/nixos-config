@@ -16,6 +16,10 @@
     # Firefox opengl fix
     programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
 
+    # set up keyring
+    services.gnome.gnome-keyring.enable = true;
+    security.pam.services.sddm.enableGnomeKeyring = true;
+
     # all non-gui packages
     environment.systemPackages = with pkgs; [
         # Background Processes
@@ -36,6 +40,8 @@
         # Hyprland
         dunst
         rofi-wayland
+        wayland
+        wayland-protocols
         hyprpaper
         hyprlock
         fprintd
@@ -82,7 +88,7 @@
         winetricks
         protontricks
 
-        # cursor
-        vanilla-dmz
+        # Making discord rpc work
+        arrpc
     ];
 }

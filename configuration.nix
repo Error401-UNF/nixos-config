@@ -2,6 +2,9 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
+# to rebuild use
+# sudo nixos-rebuild switch --flake /etc/nixos#nixos-personal
+
 {...}:
 
 {
@@ -18,11 +21,6 @@
       isNormalUser = true;
       description = "Aaron Brey";
       extraGroups = [ "networkmanager" "wheel" "vboxusers"];
-    };
-
-    # Home manager setup
-    home-manager.users.aaronb = { pkgs, ... }: {
-      home.stateVersion = "24.11";
     };
     home-manager.useUserPackages = true;
     home-manager.useGlobalPkgs = true;
