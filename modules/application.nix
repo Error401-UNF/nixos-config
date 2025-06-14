@@ -49,10 +49,9 @@
         spotify
 
         # Discord
-        (discord.override {
+        (discord-ptb.override {
             withVencord = true;
         })
-        #discord
         vesktop
 
         # Proton compatability
@@ -64,5 +63,8 @@
 
         #nm-applet
         networkmanagerapplet
+
+        #logitech control
+        solaar
     ];
 }

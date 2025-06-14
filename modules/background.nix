@@ -20,6 +20,9 @@
     services.gnome.gnome-keyring.enable = true;
     security.pam.services.sddm.enableGnomeKeyring = true;
 
+    # pulseaudio
+    nixpkgs.config.pulseaudio = true;
+
     # all non-gui packages
     environment.systemPackages = with pkgs; [
         # Background Processes
@@ -27,6 +30,7 @@
 
         # Languages
         python3
+        python3.pkgs.requests
         gcc
         vscode-extensions.rust-lang.rust-analyzer
         rustup
@@ -49,12 +53,12 @@
 
 
         # Audio and bluetooth
-        pulseaudio
+        pulseaudioFull
         playerctl
         bluez
 
         # Terminal
-        lolcat
+        dotacat
         neofetch
 
         # Home-Manager
@@ -81,11 +85,11 @@
         mangohud
 
         # Persona modding
-        vkd3d
+        vkd3d-proton
 
         # Wine things
-        wineWowPackages.stable
+        wineWowPackages.waylandFull
         winetricks
-        protontricks
+        #protontricks
     ];
 }

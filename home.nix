@@ -1,6 +1,6 @@
 
 { pkgs, inputs, ...}: {
-  home.stateVersion = "24.11";
+  home.stateVersion = "25.05";
   home.username = "aaronb";
   home.homeDirectory = builtins.getEnv "HOME";
 
@@ -25,5 +25,4 @@
       . ~/oldbashrc/.bashrc
     '';
   };
-  home.packages = [ pkgs.atool pkgs.httpie ];
 }

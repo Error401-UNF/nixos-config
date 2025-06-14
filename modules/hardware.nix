@@ -2,28 +2,29 @@
 {
     # Hardware
     hardware = {
-    # gpu things
-    graphics = {
-        enable = true;
-        enable32Bit = true;
-        extraPackages = [pkgs.amdvlk];
-    };
-
-    amdgpu = {
-        amdvlk = {
-        enable = true;
-        support32Bit.enable = true;
+        # gpu things
+        graphics = {
+            enable = true;
+            enable32Bit = true;
+            extraPackages = [pkgs.amdvlk pkgs.vkd3d];
         };
-        initrd.enable = true;
-        opencl.enable = true;
-    };
 
-    # Everything else
-    bluetooth = {
-        enable = true;
-        powerOnBoot = true;
-    };
-    steam-hardware.enable = true;
+        amdgpu = {
+            amdvlk = {
+                enable = true;
+                support32Bit.enable = true;
+            };
+            initrd.enable = true;
+            opencl.enable = true;
+        };
+
+        # Everything else
+        bluetooth = {
+            enable = true;
+            powerOnBoot = true;
+        };
+        steam-hardware.enable = true;
+        logitech.wireless.enable = true;
     };
 
     # cpu limitations

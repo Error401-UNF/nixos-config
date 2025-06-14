@@ -20,7 +20,7 @@
     users.users.aaronb = {
       isNormalUser = true;
       description = "Aaron Brey";
-      extraGroups = [ "networkmanager" "wheel" "vboxusers"];
+      extraGroups = [ "networkmanager" "wheel" "vboxusers" "audio"];
     };
     home-manager.useUserPackages = true;
     home-manager.useGlobalPkgs = true;
