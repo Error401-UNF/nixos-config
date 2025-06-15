@@ -88,6 +88,7 @@
         vkd3d-proton
 
         # Wine things
+        wineWowPackages.stable
         wineWowPackages.waylandFull
         winetricks
         #protontricks
