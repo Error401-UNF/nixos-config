@@ -22,27 +22,27 @@
     in
     {
         nixosConfigurations.nixos-personal = lib.nixosSystem {
-                inherit system;
-                modules = [
-                    ./configuration.nix
-                    ./modules
-                    {
-                        imports = [ aagl.nixosModules.default ];
-                        nix.settings = aagl.nixConfig;
-                        programs.honkers-railway-launcher.enable = true;
-                        programs.sleepy-launcher.enable = true;
-                        environment.variables = {
-                            GSK_RENDERER = "opengl";
-                        };
-                    }
+            inherit system;
+            modules = [
+                ./configuration.nix
+                ./modules
+                {
+                    imports = [ aagl.nixosModules.default ];
+                    nix.settings = aagl.nixConfig;
+                    programs.honkers-railway-launcher.enable = true;
+                    programs.sleepy-launcher.enable = true;
+                    environment.variables = {
+                        GSK_RENDERER = "opengl";
+                    };
+                }
 
-                    home-manager.nixosModules.home-manager
-                    nixos-hardware.nixosModules.framework-16-7040-amd
-                ];
-                specialArgs = {
-                    inherit pkgs-unstable;
-                    inherit inputs;
-                };
+                home-manager.nixosModules.home-manager
+                nixos-hardware.nixosModules.framework-16-7040-amd
+            ];
+            specialArgs = {
+                inherit pkgs-unstable;
+                inherit inputs;
+            };
         };
 
         homeConfigurations = {
