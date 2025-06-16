@@ -91,6 +91,10 @@
         wineWowPackages.stable
         wineWowPackages.waylandFull
         winetricks
+        samba
+        krb5
+        openldap
+
         #protontricks
     ];
 }
