@@ -4,6 +4,8 @@
 
 # to rebuild use
 # sudo nixos-rebuild switch --flake /etc/nixos#nixos-personal
+# collect garbage
+# nix-collect-garbage -d
 
 {...}:
 
