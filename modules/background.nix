@@ -12,6 +12,7 @@
     services.gvfs.enable = true;
     services.udisks2.enable = true;
 
+    services.flatpak.enable = true;
 
     # Firefox opengl fix
     programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
@@ -74,6 +75,7 @@
         gh
 
         # Display Detection and Control
+        xorg.libXrandr
         xorg.xrandr
         brillo
 
@@ -91,10 +93,13 @@
         wineWowPackages.stable
         wineWowPackages.waylandFull
         winetricks
-        samba
-        krb5
-        openldap
 
-        #protontricks
+        gst_all_1.gstreamer
+        gst_all_1.gst-plugins-base
+        gst_all_1.gst-plugins-good
+        gst_all_1.gst-plugins-ugly
+        gst_all_1.gst-plugins-bad
+
+
     ];
 }
