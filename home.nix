@@ -14,7 +14,7 @@
       ExecStart = "${pkgs.home-manager}/bin/home-manager switch";
     };
     Install = {
-      WantedBy = [ "desktop.target" ]; # Changed this
+      WantedBy = [ "desktop.target" ];
     };
   };
 

@@ -3,22 +3,19 @@
 
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
-        nixpkgs-unstable.url = "nixpkgs/staging";
+        hyprland.url = "github:hyprwm/Hyprland";
         home-manager = {
             url = "github:nix-community/home-manager/release-25.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-25.05";
-        aagl.inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, nixos-hardware, aagl, ... }@inputs:
+    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
         pkgs = nixpkgs.legacyPackages.${system};
-        pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
     in
     {
         nixosConfigurations.nixos-personal = lib.nixosSystem {
@@ -26,19 +23,11 @@
             modules = [
                 ./configuration.nix
                 ./modules
-                {
-                    imports = [ aagl.nixosModules.default ];
-                    nix.settings = aagl.nixConfig;
-                    environment.variables = {
-                        GSK_RENDERER = "opengl";
-                    };
-                }
 
                 home-manager.nixosModules.home-manager
                 nixos-hardware.nixosModules.framework-16-7040-amd
             ];
             specialArgs = {
-                inherit pkgs-unstable;
                 inherit inputs;
             };
         };
@@ -48,7 +37,6 @@
                 inherit pkgs;
                 modules = [ ./home.nix ];
                 extraSpecialArgs = {
-                    inherit pkgs-unstable;
                     inherit inputs;
                 };
             };

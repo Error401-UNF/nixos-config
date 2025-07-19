@@ -12,6 +12,8 @@
     services.gvfs.enable = true;
     services.udisks2.enable = true;
 
+    xdg.portal.enable = true;
+    xdg.portal.config.common.default = "*";
     services.flatpak.enable = true;
 
     # Firefox opengl fix
@@ -23,6 +25,8 @@
 
     # pulseaudio
     nixpkgs.config.pulseaudio = true;
+
+
 
     # all non-gui packages
     environment.systemPackages = with pkgs; [
@@ -65,6 +69,9 @@
         # Home-Manager
         home-manager
 
+        # kando
+        kando
+
         # File Manager
         xfce.thunar-volman
         xfce.thunar-archive-plugin
@@ -93,13 +100,5 @@
         wineWowPackages.stable
         wineWowPackages.waylandFull
         winetricks
-
-        gst_all_1.gstreamer
-        gst_all_1.gst-plugins-base
-        gst_all_1.gst-plugins-good
-        gst_all_1.gst-plugins-ugly
-        gst_all_1.gst-plugins-bad
-
-
     ];
 }
