@@ -51,9 +51,9 @@
         rofi-wayland
         wayland
         wayland-protocols
+        fprintd
         hyprpaper
         hyprlock
-        fprintd
         hyprshot
 
 

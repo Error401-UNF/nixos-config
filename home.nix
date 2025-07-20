@@ -1,4 +1,4 @@
-{ pkgs, inputs, ...}: {
+{ pkgs, ...}: {
   home.stateVersion = "25.05";
   home.username = "aaronb";
   home.homeDirectory = builtins.getEnv "HOME";
