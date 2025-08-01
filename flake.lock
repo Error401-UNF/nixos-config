@@ -351,6 +351,23 @@
         "type": "github"
       }
     },
+    "kando": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1752689774,
+        "narHash": "sha256-pgHhMzObj8Fh6pw1wjJXjghjKzKiM64lXS4Xlwh3omY=",
+        "owner": "kando-menu",
+        "repo": "kando",
+        "rev": "4efb665fe49041640665b2a790a0c03526bde84a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kando-menu",
+        "ref": "v2.0.0",
+        "repo": "kando",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "locked": {
         "lastModified": 1749832440,
@@ -425,6 +442,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "hyprland": "hyprland",
+        "kando": "kando",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2"
       }
