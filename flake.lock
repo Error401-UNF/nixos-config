@@ -354,16 +354,15 @@
     "kando": {
       "flake": false,
       "locked": {
-        "lastModified": 1752689774,
-        "narHash": "sha256-pgHhMzObj8Fh6pw1wjJXjghjKzKiM64lXS4Xlwh3omY=",
+        "lastModified": 1753875336,
+        "narHash": "sha256-F1mVH14d/Q6qzAqH0HM4gmnejHVLnOQE6Rw8iyJUFtQ=",
         "owner": "kando-menu",
         "repo": "kando",
-        "rev": "4efb665fe49041640665b2a790a0c03526bde84a",
+        "rev": "c357976016660b1581cc859158e5ac67aa5ce670",
         "type": "github"
       },
       "original": {
         "owner": "kando-menu",
-        "ref": "v2.0.0",
         "repo": "kando",
         "type": "github"
       }

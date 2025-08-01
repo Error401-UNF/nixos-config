@@ -5,7 +5,7 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
         hyprland.url = "github:hyprwm/Hyprland";
         kando = {
-            url = "github:kando-menu/kando/v2.0.0";
+            url = "github:kando-menu/kando";
             flake = false;
         };
         home-manager = {
@@ -15,7 +15,7 @@
         nixos-hardware.url = "github:NixOS/nixos-hardware";
     };
 
-    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, ... }@inputs:
+    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, kando, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
