@@ -28,6 +28,8 @@
     home-manager.useGlobalPkgs = true;
 
 
+
+
     # hyperland
     programs.hyprland = {
       enable = true;

@@ -27,21 +27,28 @@
             modules = [
                 ./configuration.nix
                 ./modules
-
                 home-manager.nixosModules.home-manager
                 nixos-hardware.nixosModules.framework-16-7040-amd
+
+                {
+                    nixpkgs.overlays = [
+                        # Import your new overlay file here
+                        (import ./kando.nix { inherit inputs; })
+                    ];
+                }
             ];
             specialArgs = {
-                inherit inputs;
+                inherit inputs kando;
             };
         };
+
 
         homeConfigurations = {
             aaronb = home-manager.lib.homeManagerConfiguration {
                 inherit pkgs;
                 modules = [ ./home.nix ];
                 extraSpecialArgs = {
-                    inherit inputs;
+                    inherit inputs kando;
                 };
             };
         };
