@@ -33,7 +33,7 @@
                 {
                     nixpkgs.overlays = [
                         # Import your new overlay file here
-                        (import ./kando.nix { inherit inputs; })
+                        (self: super: import ./kando.nix { inherit self super inputs; })
                     ];
                 }
             ];
