@@ -32,6 +32,7 @@
     environment.systemPackages = with pkgs; [
         # Background Processes
         nil
+        arrpc
 
         # Languages
         python3
