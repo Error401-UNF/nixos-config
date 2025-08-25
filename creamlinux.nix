@@ -19,8 +19,8 @@ in
     # then run 'sudo nixos-rebuild switch --flake .#nixos-personal'. Nix will fail
     # and tell you the correct hash to paste here.
     src = super.fetchurl {
-      url = "https://github.com/Novattz/creamlinux-installer/releases/download/v1.0.2-beta/ Creamlinux_1.0.2_amd64.AppImage ";
-      hash = "sha256-6b4d6137f9f2d68c7a5b01cb69df3d4114516a91214e9714add99da215d35069="; # Placeholder hash
+      url = "https://github.com/Novattz/creamlinux-installer/releases/download/v1.0.2-beta/Creamlinux_1.0.2_amd64.AppImage";
+      hash = "sha256-a01hN/ny1ox6WwHLad89QRRRapEhTpcUrdmdohXTUGk="; # Placeholder hash
     };
 
     # These are common libraries that AppImages often need. You might need to
@@ -31,7 +31,7 @@ in
       fuse # AppImages often rely on FUSE for mounting
       glib # General utility library
       gtk3 # If it's a GTK-based application
-      libsoup # Network library, if the app fetches data
+      libsoup_2_4 # Network library, if the app fetches data
       webkitgtk # If it embeds web views (e.g., for documentation or UI)
       alsa-lib # For audio capabilities
       cups # For printing support
