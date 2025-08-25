@@ -33,7 +33,7 @@
 
         # Media loader
         photoqt
-        pdfstudioviewer
+        zathura
 
         # System monitor
         btop
@@ -44,6 +44,7 @@
 
         # Browsers
         firefox
+        chromium
 
         # Music
         spotify

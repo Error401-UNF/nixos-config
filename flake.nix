@@ -32,8 +32,8 @@
 
                 {
                     nixpkgs.overlays = [
-                        # Import your new overlay file here
                         (self: super: import ./kando.nix { inherit self super inputs; })
+                        (self: super: import ./creamlinux.nix { inherit self super; })
                     ];
                 }
             ];

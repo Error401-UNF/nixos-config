@@ -17,6 +17,7 @@
     services.flatpak.enable = true;
 
     # Firefox opengl fix
+    hardware.opengl.enable = true;
     programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
 
     # set up keyring
