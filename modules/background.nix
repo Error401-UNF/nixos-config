@@ -56,7 +56,7 @@
         hyprpaper
         hyprlock
         hyprshot
-
+        hypridle
 
         # Audio and bluetooth
         pulseaudioFull

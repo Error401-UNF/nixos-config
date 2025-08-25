@@ -67,5 +67,8 @@
 
         #logitech control
         solaar
+
+        #cream api
+        creaminstaller
     ];
 }
