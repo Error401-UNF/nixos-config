@@ -101,5 +101,8 @@
         wineWowPackages.stable
         wineWowPackages.waylandFull
         winetricks
+
+        #tts
+        svox
     ];
 }

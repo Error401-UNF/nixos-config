@@ -45,6 +45,7 @@
         # Browsers
         firefox
         chromium
+        tor-browser
 
         # Music
         spotify
@@ -61,6 +62,7 @@
 
         #Drive visuilization
         qdirstat
+        gnome-disk-utility
 
         #nm-applet
         networkmanagerapplet
@@ -70,5 +72,8 @@
 
         #cream api
         creaminstaller
+
+        zoom-us
+        epy
     ];
 }
