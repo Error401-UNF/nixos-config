@@ -28,6 +28,7 @@
 
 
 
+
     # all non-gui packages
     environment.systemPackages = with pkgs; [
         # Background Processes
@@ -65,7 +66,7 @@
 
         # Terminal
         dotacat
-        neofetch
+        fastfetch
 
         # Home-Manager
         home-manager
@@ -103,6 +104,7 @@
         winetricks
 
         #tts
-        svox
+        piper-tts
+        cups
     ];
 }

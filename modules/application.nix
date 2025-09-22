@@ -49,6 +49,7 @@
 
         # Music
         spotify
+        audacious
 
         # Discord
         (discord-ptb.override {
@@ -74,6 +75,9 @@
         creaminstaller
 
         zoom-us
-        epy
+        qbittorrent
+        protonvpn-gui
+        obs-studio
+        mplayer
     ];
 }

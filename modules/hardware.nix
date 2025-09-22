@@ -107,4 +107,19 @@
         substituters = ["https://hyprland.cachix.org"];
         trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
     };
+
+    # printers
+    services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
+    };
+
+
+    # print
+    services.printing.enable = true;
+    services.printing.drivers = [ pkgs.canon-cups-ufr2 pkgs.gutenprint ];
+
+
+
 }
