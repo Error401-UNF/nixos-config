@@ -9,8 +9,9 @@
         efiSupport = true;
     };
     boot.growPartition = true;
+
+
     boot.initrd.kernelModules = [ "amdgpu" ];
-    boot.supportedFilesystems = [ "ntfs" ];
 
     # Garbage Collector
     nix.gc = {
@@ -20,7 +21,7 @@
     };
 
     # Enable networking
-    networking.networkmanager.enable = true; #nn
+    networking.networkmanager.enable = true;
 
     networking.hostName = "nixos";
 
