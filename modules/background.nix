@@ -103,8 +103,7 @@
         wineWowPackages.waylandFull
         winetricks
 
-        #tts
-        piper-tts
-        cups
+        # bios updater
+        fwupd
     ];
 }
