@@ -26,7 +26,8 @@
     # pulseaudio
     nixpkgs.config.pulseaudio = true;
 
-
+    # fwupd
+    services.fwupd.enable = true;
 
 
     # all non-gui packages
@@ -103,7 +104,11 @@
         wineWowPackages.waylandFull
         winetricks
 
-        # bios updater
+        # acer hub nonsense
         fwupd
+        wlr-randr
+
+        # python3
+        #python313Packages.pip
     ];
 }

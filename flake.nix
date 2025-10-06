@@ -3,6 +3,7 @@
 
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+        nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         hyprland.url = "github:hyprwm/Hyprland";
         kando = {
             url = "github:kando-menu/kando";
@@ -13,9 +14,14 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
+        caelestia-shell = {
+            url = "github:caelestia-dots/shell";
+            inputs.nixpkgs.follows = "nixunstable";
+        };
+
     };
 
-    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, kando, ... }@inputs:
+    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";

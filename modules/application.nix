@@ -2,6 +2,11 @@
 
 {
     # all programs with gui's
+    programs.zoom-us.enable = true;
+    programs.obs-studio.plugins = with pkgs.obs-studio-plugins; [
+        obs-composite-blur
+    ];
+
     environment.systemPackages = with pkgs; [
         # Programing
         vscode
@@ -79,5 +84,6 @@
         protonvpn-gui
         obs-studio
         mplayer
+        kdePackages.kdenlive
     ];
 }

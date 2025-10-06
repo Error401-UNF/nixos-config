@@ -25,6 +25,7 @@
         };
         steam-hardware.enable = true;
         logitech.wireless.enable = true;
+        enableAllFirmware = true;
     };
 
     # environment
