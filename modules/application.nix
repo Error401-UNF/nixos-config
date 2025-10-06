@@ -70,9 +70,6 @@
         qdirstat
         gnome-disk-utility
 
-        #nm-applet
-        networkmanagerapplet
-
         #logitech control
         solaar
 

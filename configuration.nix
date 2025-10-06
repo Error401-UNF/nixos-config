@@ -27,7 +27,9 @@
     home-manager.useUserPackages = true;
     home-manager.useGlobalPkgs = true;
 
-
+    environment.systemPackages = with pkgs; [
+      inputs.caelestia-shell.packages.${pkgs.system}.default
+    ];
 
 
     # hyperland
