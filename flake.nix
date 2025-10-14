@@ -18,7 +18,10 @@
             url = "github:caelestia-dots/shell";
             inputs.nixpkgs.follows = "nixunstable";
         };
-
+        caelestia-cli = {
+            url = "github:caelestia-dots/cli";
+            inputs.nixpkgs.follows = "nixunstable";
+        };
     };
 
     outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, ... }@inputs:

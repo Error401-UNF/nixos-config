@@ -7,7 +7,7 @@
 # collect garbage
 # sudo nix-collect-garbage -d
 
-{inputs, pkgs, ...}:
+{config, inputs, pkgs, ...}:
 
 {
     imports =
@@ -24,11 +24,26 @@
       description = "Aaron Brey";
       extraGroups = [ "networkmanager" "wheel" "vboxusers" "audio" "input"];
     };
+
+    systemd.user.services.arRPC = {
+        enable = true;
+        description = "arRPC daemon for Discord Rich Presence";
+        wantedBy = [ "graphical-session.target" ];
+        serviceConfig = {
+          ExecStart = "${pkgs.arrpc}/bin/arrpc";
+          Type = "simple";
+          Restart = "always";
+          Environment = "PATH=/run/current-system/sw/bin:${pkgs.steam}/bin";
+        };
+    };
+
     home-manager.useUserPackages = true;
     home-manager.useGlobalPkgs = true;
 
     environment.systemPackages = with pkgs; [
       inputs.caelestia-shell.packages.${pkgs.system}.default
+      inputs.caelestia-cli.packages.${pkgs.system}.with-shell
+      lm_sensors
     ];
 
 

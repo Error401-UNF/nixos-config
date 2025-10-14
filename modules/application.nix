@@ -56,10 +56,7 @@
         spotify
         audacious
 
-        # Discord
-        (discord-ptb.override {
-            withVencord = true;
-        })
+        # Discord:
         vesktop
 
         # Proton compatability

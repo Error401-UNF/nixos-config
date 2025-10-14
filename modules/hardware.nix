@@ -28,6 +28,14 @@
         enableAllFirmware = true;
     };
 
+    swapDevices = [
+        {
+        device = "/var/lib/swapfile";
+        size = 32 * 1024; # 32GB in MB
+        }
+    ];
+
+
     # environment
     environment.sessionVariables = {
         #DRI_PRIME = "1";
@@ -35,6 +43,7 @@
     };
 
     # power management
+    powerManagement.enable = true;
     services.upower.enable = true;
     environment.systemPackages = with pkgs; [
         upower

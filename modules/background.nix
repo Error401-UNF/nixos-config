@@ -10,7 +10,10 @@
     # disk mangment progrems
     programs.file-roller.enable = true;
     services.gvfs.enable = true;
+    services.tumbler.enable = true;
     services.udisks2.enable = true;
+
+    programs.xfconf.enable = true;
 
     xdg.portal.enable = true;
     xdg.portal.config.common.default = "*";
@@ -108,7 +111,7 @@
         fwupd
         wlr-randr
 
-        # python3
-        #python313Packages.pip
+        # spotify
+        spicetify-cli
     ];
 }
