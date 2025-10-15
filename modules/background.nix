@@ -17,8 +17,8 @@
 
     xdg.portal = {
         enable = true;
-        ortal.config.common.default = "*";
-        extraPortals = [ pkgs. xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-hyprland ];
+        config.common.default = "*";
+        extraPortals = [ pkgs. xdg-desktop-portal-gtk ];
     };
 
 
@@ -39,7 +39,6 @@
 
         # desktop portals to unsandbox items
         xdg-desktop-portal-gtk
-        xdg-desktop-portal-hyprland
 
         # Languages
         python3

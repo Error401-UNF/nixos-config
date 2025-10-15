@@ -1,5 +1,5 @@
 
-{pkgs, ...}:
+{pkgs, inputs, ...}:
 {
    environment.systemPackages = with pkgs; [
       inputs.caelestia-shell.packages.${pkgs.system}.default

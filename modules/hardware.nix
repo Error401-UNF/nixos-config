@@ -2,32 +2,34 @@
 {
     # Hardware and drivers
     hardware = {
-    # ------------------
-    # 1.1 Graphics (AMD)
-    # ------------------
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-      extraPackages = [pkgs.vkd3d];
-    };
-
-    amdgpu = {
-      amdvlk = {
+      # ------------------
+      # 1.1 Graphics (AMD)
+      # ------------------
+      graphics = {
         enable = true;
-        support32Bit.enable = true;
+        enable32Bit = true;
+        extraPackages = [pkgs.vkd3d];
       };
-      initrd.enable = true; # Enable AMDGPU in the initial ram disk
-      opencl.enable = true;
-    };
 
-    # Peripherals & Firmware
-    bluetooth = {
-      enable = true;
-      powerOnBoot = true;
+      amdgpu = {
+        amdvlk = {
+          enable = true;
+          support32Bit.enable = true;
+        };
+        initrd.enable = true; # Enable AMDGPU in the initial ram disk
+        opencl.enable = true;
+      };
+
+
+      # Peripherals & Firmware
+      bluetooth = {
+        enable = true;
+        powerOnBoot = true;
+      };
+      steam-hardware.enable = true;
+      logitech.wireless.enable = true;
+      enableAllFirmware = true;
     };
-    steam-hardware.enable = true;
-    logitech.wireless.enable = true;
-    enableAllFirmware = true;
 
 
     # Swap file
