@@ -15,23 +15,21 @@
 
     programs.xfconf.enable = true;
 
-    xdg.portal.enable = true;
-    xdg.portal.config.common.default = "*";
+    xdg.portal = {
+        enable = true;
+        ortal.config.common.default = "*";
+        extraPortals = [ pkgs. xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-hyprland ];
+    };
+
+
     services.flatpak.enable = true;
 
     # Firefox opengl fix
-    programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
-
-    # set up keyring
-    services.gnome.gnome-keyring.enable = true;
-    security.pam.services.sddm.enableGnomeKeyring = true;
+    # programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
+    services.picom.vSync = true;
 
     # pulseaudio
     nixpkgs.config.pulseaudio = true;
-
-    # fwupd
-    services.fwupd.enable = true;
-
 
     # all non-gui packages
     environment.systemPackages = with pkgs; [
@@ -39,18 +37,16 @@
         nil
         arrpc
 
+        # desktop portals to unsandbox items
+        xdg-desktop-portal-gtk
+        xdg-desktop-portal-hyprland
+
         # Languages
         python3
-        python3.pkgs.requests
         gcc
         vscode-extensions.rust-lang.rust-analyzer
         rustup
         cargo
-        R
-
-        # Making egui run
-        libxkbcommon
-        libGL
 
         # Hyprland
         dunst
@@ -58,8 +54,6 @@
         wayland
         wayland-protocols
         fprintd
-        hyprpaper
-        hyprlock
         hyprshot
         hypridle
 
@@ -88,9 +82,7 @@
         gh
 
         # Display Detection and Control
-        xorg.libXrandr
         xorg.xrandr
-        brillo
 
         # Proton compatability
         yad
@@ -101,11 +93,6 @@
 
         # Persona modding
         vkd3d-proton
-
-        # Wine things
-        wineWowPackages.stable
-        wineWowPackages.waylandFull
-        winetricks
 
         # acer hub nonsense
         fwupd

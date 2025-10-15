@@ -10,15 +10,10 @@
     environment.systemPackages = with pkgs; [
         # Programing
         vscode
-        rstudio
 
         # Development and notes
         kdePackages.kate
         obsidian
-        neovim
-
-        # Waybar
-        waybar
 
         # Audio and bluetooth
         blueman
@@ -30,22 +25,21 @@
         # File Manager
         xfce.thunar
 
-        # Github
-        github-desktop
-
         # Display Detection and Control
         lact # AMDGPU Controller
 
         # Media loader
         photoqt
+        mplayer
         zathura
+        audacious
 
         # System monitor
         btop
 
         # Office
         libreoffice
-        hunspell
+        hunspell # spell checker
 
         # Browsers
         firefox
@@ -54,18 +48,15 @@
 
         # Music
         spotify
-        audacious
 
         # Discord:
         vesktop
 
         # Proton compatability
         protonplus
-        bottles
 
         #Drive visuilization
         qdirstat
-        gnome-disk-utility
 
         #logitech control
         solaar
@@ -73,11 +64,15 @@
         #cream api
         creaminstaller
 
+        # zoom
         zoom-us
+
+        # torrents :3
         qbittorrent
         protonvpn-gui
+
+        # video recording and editing
         obs-studio
-        mplayer
         kdePackages.kdenlive
     ];
 }

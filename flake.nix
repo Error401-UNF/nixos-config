@@ -31,7 +31,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
     in
     {
-        nixosConfigurations.nixos-personal = lib.nixosSystem {
+        nixosConfigurations.laptop = lib.nixosSystem {
             inherit system;
             modules = [
                 ./configuration.nix
@@ -41,8 +41,8 @@
 
                 {
                     nixpkgs.overlays = [
-                        (self: super: import ./kando.nix { inherit self super inputs; })
-                        (self: super: import ./creamlinux.nix { inherit self super; })
+                        (self: super: import ./flakes/kando.nix { inherit self super inputs; })
+                        (self: super: import ./flakes/creamlinux.nix { inherit self super; })
                     ];
                 }
             ];
@@ -51,11 +51,10 @@
             };
         };
 
-
         homeConfigurations = {
             aaronb = home-manager.lib.homeManagerConfiguration {
                 inherit pkgs;
-                modules = [ ./home.nix ];
+                modules = [ ./flakes/home.nix ];
                 extraSpecialArgs = {
                     inherit inputs kando;
                 };

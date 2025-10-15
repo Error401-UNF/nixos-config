@@ -1,89 +1,109 @@
 {pkgs, ... }:
 {
-    # Hardware
+    # Hardware and drivers
     hardware = {
-        # gpu things
-        graphics = {
-            enable = true;
-            enable32Bit = true;
-            extraPackages = [pkgs.amdvlk pkgs.vkd3d];
-        };
-
-        amdgpu = {
-            amdvlk = {
-                enable = true;
-                support32Bit.enable = true;
-            };
-            initrd.enable = true;
-            opencl.enable = true;
-        };
-
-        # Everything else
-        bluetooth = {
-            enable = true;
-            powerOnBoot = true;
-        };
-        steam-hardware.enable = true;
-        logitech.wireless.enable = true;
-        enableAllFirmware = true;
+    # ------------------
+    # 1.1 Graphics (AMD)
+    # ------------------
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+      extraPackages = [pkgs.vkd3d];
     };
 
+    amdgpu = {
+      amdvlk = {
+        enable = true;
+        support32Bit.enable = true;
+      };
+      initrd.enable = true; # Enable AMDGPU in the initial ram disk
+      opencl.enable = true;
+    };
+
+    # Peripherals & Firmware
+    bluetooth = {
+      enable = true;
+      powerOnBoot = true;
+    };
+    steam-hardware.enable = true;
+    logitech.wireless.enable = true;
+    enableAllFirmware = true;
+
+
+    # Swap file
     swapDevices = [
-        {
+      {
         device = "/var/lib/swapfile";
         size = 32 * 1024; # 32GB in MB
-        }
+      }
     ];
 
 
-    # environment
-    environment.sessionVariables = {
-        #DRI_PRIME = "1";
-        VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
+    # Display server and drivers
+    services.xserver = {
+      enable = true;
+      videoDrivers = ["amdgpu" "modesetting"];
+      xkb = { # Keymap for X11
+        layout = "us";
+        variant = "";
+      };
     };
 
-    # power management
+
+    # Display manager and wayland
+    services.displayManager.sddm = {
+        enable = true;
+        wayland.enable = true; # Enable SDDM to run on Wayland
+    };
+
+
+
+    # Power management and cpu
     powerManagement.enable = true;
     services.upower.enable = true;
     environment.systemPackages = with pkgs; [
-        upower
+        upower # Package for power management (used by UPower service)
     ];
+    services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
 
-    # cpu limitations
-    services.power-profiles-daemon.enable = true;
 
-    # fingerprint
-    services.fprintd.enable = true;
+    # Security and Authentication
+    services.fprintd.enable = true; # Fingerprint reader daemon
     systemd.services.fprintd = {
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig.Type = "simple";
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig.Type = "simple";
     };
+    security.polkit.enable = true; # Policy kit for administrative tasks
 
-    # injecting lactd into amd gpu
-    systemd.packages = with pkgs; [ lact ];
-    systemd.services.lactd.wantedBy = ["multi-user.target"];
 
-    # Drivers
-    services.xserver = {
+    # Printing
+    services.printing.enable = true;
+    services.printing.drivers = [ pkgs.canon-cups-ufr2 pkgs.gutenprint ];
+    services.avahi = { # For network printing discovery (mDNS/Bonjour)
         enable = true;
-        videoDrivers = ["amdgpu" "modesetting"];
+        nssmdns4 = true;
+        openFirewall = true;
     };
 
-    services.displayManager.sddm.enable = true;
-    services.displayManager.sddm.wayland.enable = true;
-    services.devmon.enable = true;
-    security.polkit.enable = true;
-    programs.nix-ld.enable = true;
-    environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-    # Set your time zone.
-    services.automatic-timezoned.enable = true;
+    # Automatic device mouting
+    services.devmon.enable = true; # Automatic device mounting
+
+
+    # Environment Variables
+
+    environment.sessionVariables = {
+        # Sets the default Vulkan ICD to AMDVLK.
+        VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
+        # DRI_PRIME = "1"; # commented out, used for dual-GPU laptops
+        # NIXOS_OZONE_WL = "1"; # commented out, related to Wayland windowing
+    };
+
+    # Localization (Time & Language)
+    services.automatic-timezoned.enable = true; # Automatic timezone setting
     services.geoclue2.geoProviderUrl = "https://api.beacondb.net/v1/geolocate";
-
-    # Select internationalisation properties.
     i18n.defaultLocale = "en_US.UTF-8";
-
-    i18n.extraLocaleSettings = {
+    i18n.extraLocaleSettings = { # Detailed locale settings
         LC_ADDRESS = "en_US.UTF-8";
         LC_IDENTIFICATION = "en_US.UTF-8";
         LC_MEASUREMENT = "en_US.UTF-8";
@@ -95,29 +115,11 @@
         LC_TIME = "en_US.UTF-8";
     };
 
-    # Configure keymap in X11
-    services.xserver.xkb = {
-        layout = "us";
-        variant = "";
-    };
+    # NIX PACKAGE MANAGER
+    programs.nix-ld.enable = true; # Enables running non-Nix binaries that expect standard library paths
 
-    nix.settings = {
+    nix.settings = { # Caching for Hyprland-specific packages
         substituters = ["https://hyprland.cachix.org"];
         trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
     };
-
-    # printers
-    services.avahi = {
-        enable = true;
-        nssmdns4 = true;
-        openFirewall = true;
-    };
-
-
-    # print
-    services.printing.enable = true;
-    services.printing.drivers = [ pkgs.canon-cups-ufr2 pkgs.gutenprint ];
-
-
-
 }
