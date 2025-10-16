@@ -14,6 +14,7 @@
         # Development and notes
         kdePackages.kate
         obsidian
+        neovim
 
         # Audio and bluetooth
         blueman
