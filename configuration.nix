@@ -7,7 +7,7 @@
 # collect garbage
 # sudo nix-collect-garbage -d
 
-{config, inputs, pkgs, ...}:
+{inputs, pkgs, ...}:
 
 {
     imports =
@@ -22,13 +22,9 @@
     #nix.nixPath = [ "/home/aaronb/nixos-config/" ];
     nix.nixPath = [
     ''
-    if nix.channel.enable
-    then [
       "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
       "nixos-config=/home/aaronb/nixos-config/configuration.nix"
       "/nix/var/nix/profiles/per-user/root/channels"
-    ]
-    else [];
   '' ];
 
     # Define a user account. Don't forget to set a password with ‘passwd’.
