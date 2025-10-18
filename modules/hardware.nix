@@ -44,7 +44,7 @@
     # Display server and drivers
     services.xserver = {
       enable = true;
-      videoDrivers = ["amdgpu" "modesetting"];
+      videoDrivers = ["amdgpu" "displaylink" "modesetting"];
       xkb = { # Keymap for X11
         layout = "us";
         variant = "";

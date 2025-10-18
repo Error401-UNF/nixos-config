@@ -97,6 +97,9 @@
         fwupd
         wlr-randr
 
+        # dev environments
+        direnv
+
         # spotify
         spicetify-cli
     ];
