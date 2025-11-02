@@ -22,9 +22,13 @@
             url = "github:caelestia-dots/cli";
             inputs.nixpkgs.follows = "nixunstable";
         };
+        quickshell = {
+            url = "github:quickshell-mirror/quickshell";
+            inputs.nixpkgs.follows = "nixunstable";
+        };
     };
 
-    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, ... }@inputs:
+    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";

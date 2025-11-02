@@ -36,6 +36,7 @@
         # Background Processes
         nil
         arrpc
+        udisks
 
         # desktop portals to unsandbox items
         xdg-desktop-portal-gtk
@@ -55,6 +56,10 @@
         fprintd
         hyprshot
         hypridle
+
+        # Idle Inhibitors
+        wljoywake
+        wlinhibit
 
         # Audio and bluetooth
         pulseaudioFull

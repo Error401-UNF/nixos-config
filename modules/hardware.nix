@@ -16,7 +16,7 @@
           enable = true;
           support32Bit.enable = true;
         };
-        initrd.enable = true; # Enable AMDGPU in the initial ram disk
+        initrd.enable = true;
         opencl.enable = true;
       };
 
@@ -30,15 +30,6 @@
       logitech.wireless.enable = true;
       enableAllFirmware = true;
     };
-
-
-    # Swap file
-    swapDevices = [
-      {
-        device = "/var/lib/swapfile";
-        size = 32 * 1024; # 32GB in MB
-      }
-    ];
 
 
     # Display server and drivers
@@ -55,7 +46,7 @@
     # Display manager and wayland
     services.displayManager.sddm = {
         enable = true;
-        wayland.enable = true; # Enable SDDM to run on Wayland
+        #wayland.enable = true; # Enable SDDM to run on Wayland
     };
 
 

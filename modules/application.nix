@@ -16,12 +16,17 @@
         obsidian
         neovim
 
+
+        # iso writer
+        gnome-disk-utility
+
         # Audio and bluetooth
         blueman
         pavucontrol
 
         # Terminal
         kitty
+        zsh
 
         # File Manager
         xfce.thunar
