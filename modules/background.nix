@@ -25,7 +25,7 @@
     services.flatpak.enable = true;
 
     # Firefox opengl fix
-    # programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
+    programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
     services.picom.vSync = true;
 
     # pulseaudio
