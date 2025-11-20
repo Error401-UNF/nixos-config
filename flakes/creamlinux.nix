@@ -8,10 +8,10 @@ in
   # We define the creaminstaller package using the appimageTools wrapper.
   creaminstaller = super.appimageTools.wrapType2 {
     pname = "creaminstaller";
-    version = "1.0.2";
+    version = "1.0.6";
     src = super.fetchurl {
-      url = "https://github.com/Novattz/creamlinux-installer/releases/download/v1.0.2-beta/Creamlinux_1.0.2_amd64.AppImage";
-      hash = "sha256-a01hN/ny1ox6WwHLad89QRRRapEhTpcUrdmdohXTUGk="; # Placeholder hash
+      url = "https://github.com/Novattz/creamlinux-installer/releases/download/v1.0.6-beta/creamlinux.AppImage";
+      hash = "sha256-M0ukT3KRI6EUiR4eMO/TruutNg/U+YhJ1O1J3YWmWOk=";
     };
     extraPkgs = pkgs: with pkgs; [
       libpng

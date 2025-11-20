@@ -7,6 +7,20 @@
         obs-composite-blur
     ];
 
+    programs.firefox = {
+      enable = true;
+      package = pkgs.firefox.override {
+        cfg = {
+          # Enables native Wayland support, necessary for Hyprland/VAAPI
+          enableWayland = true;
+          # Enables VAAPI support for video decoding
+          vaapiSupport = true;
+          # Ensures the correct VAAPI driver is used for newer hardware
+          commandLineSupport = true;
+        };
+      };
+    };
+
     environment.systemPackages = with pkgs; [
         # Programing
         vscode

@@ -8,7 +8,7 @@
       graphics = {
         enable = true;
         enable32Bit = true;
-        extraPackages = [pkgs.vkd3d];
+        extraPackages = [pkgs.vkd3d pkgs.amdvlk];
       };
 
       amdgpu = {
@@ -30,7 +30,7 @@
       logitech.wireless.enable = true;
       enableAllFirmware = true;
     };
-
+    programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
 
     # Display server and drivers
     services.xserver = {
@@ -46,7 +46,14 @@
     # Display manager and wayland
     services.displayManager.sddm = {
         enable = true;
-        #wayland.enable = true; # Enable SDDM to run on Wayland
+        wayland.enable = true; # Enable SDDM to run on Wayland
+
+        settings = {
+          Autologin = {
+            Session = "hyprland.desktop";
+            User = "aaronb";
+          };
+        };
     };
 
 
@@ -87,9 +94,12 @@
 
     environment.sessionVariables = {
         # Sets the default Vulkan ICD to AMDVLK.
-        VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
-        # DRI_PRIME = "1"; # commented out, used for dual-GPU laptops
-        # NIXOS_OZONE_WL = "1"; # commented out, related to Wayland windowing
+        # uncomment for clare if its not fixed
+        # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
+        MOZ_ENABLE_WAYLAND = "1";
+        LIBVA_DRIVER_NAME = "radeonsi";
+        NIXOS_OZONE_WL = "1";
+        ELECTRON_OZONE_PLATFORM_HINT = "wayland";
     };
 
     # Localization (Time & Language)

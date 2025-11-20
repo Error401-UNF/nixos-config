@@ -25,7 +25,11 @@
         enable = true;
         user = "aaronb";
     };
-
+    services.logind = {
+        lidSwitch = "ignore";
+        lidSwitchExternalPower = "ignore";
+        lidSwitchDocked = "ignore";
+    };
     # Allow unfree packages
     nixpkgs.config = {
         allowUnfree = true;

@@ -37,6 +37,7 @@
         nil
         arrpc
         udisks
+        zip
 
         # desktop portals to unsandbox items
         xdg-desktop-portal-gtk
