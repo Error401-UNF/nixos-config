@@ -98,6 +98,7 @@
 
         # Persona modding
         vkd3d-proton
+        terraria-server
 
         # acer hub nonsense
         fwupd
@@ -108,5 +109,6 @@
 
         # spotify
         spicetify-cli
+
     ];
 }

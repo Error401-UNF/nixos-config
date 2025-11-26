@@ -64,6 +64,7 @@
         # Browsers
         firefox
         chromium
+        freetube
         tor-browser
 
         # Music

@@ -89,6 +89,18 @@
     # Automatic device mouting
     services.devmon.enable = true; # Automatic device mounting
 
+    # my persional extended drive
+
+    fileSystems."/run/media/aaronb/External-Dr" = {
+      device = "UUID=cb0082e0-d0f4-46de-8663-505a6fd44fb4";
+      fsType = "ext4";
+      options = [
+        "defaults"
+        "nofail"
+        "exec"
+      ];
+    };
+
 
     # Environment Variables
 
