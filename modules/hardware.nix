@@ -8,14 +8,10 @@
       graphics = {
         enable = true;
         enable32Bit = true;
-        extraPackages = [pkgs.vkd3d pkgs.amdvlk];
+        extraPackages = [pkgs.vkd3d];
       };
 
       amdgpu = {
-        amdvlk = {
-          enable = true;
-          support32Bit.enable = true;
-        };
         initrd.enable = true;
         opencl.enable = true;
       };
@@ -107,7 +103,7 @@
     environment.sessionVariables = {
         # Sets the default Vulkan ICD to AMDVLK.
         # uncomment for clare if its not fixed
-        # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
+       # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
         MOZ_ENABLE_WAYLAND = "1";
         LIBVA_DRIVER_NAME = "radeonsi";
         NIXOS_OZONE_WL = "1";

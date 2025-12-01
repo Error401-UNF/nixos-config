@@ -8,7 +8,6 @@
     ];
 
     # disk mangment progrems
-    programs.file-roller.enable = true;
     services.gvfs.enable = true;
     services.tumbler.enable = true;
     services.udisks2.enable = true;
@@ -51,7 +50,7 @@
 
         # Hyprland
         dunst
-        rofi-wayland
+        rofi
         wayland
         wayland-protocols
         fprintd
@@ -80,6 +79,7 @@
         # File Manager
         xfce.thunar-volman
         xfce.thunar-archive-plugin
+        file-roller
         unzip
 
         # Github

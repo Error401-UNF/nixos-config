@@ -11,5 +11,9 @@
         cargo
         sqlite
         musl
+
+
+        # databases
+        postgresql
     ];
 }
