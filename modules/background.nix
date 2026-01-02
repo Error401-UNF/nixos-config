@@ -13,6 +13,9 @@
     services.udisks2.enable = true;
 
     programs.xfconf.enable = true;
+    networking.firewall.checkReversePath = "loose";
+
+
 
     xdg.portal = {
         enable = true;
@@ -109,6 +112,9 @@
 
         # spotify
         spicetify-cli
+
+        # vpn
+        wireguard-tools
 
     ];
 }

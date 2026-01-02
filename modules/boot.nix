@@ -10,8 +10,6 @@
     };
     boot.growPartition = true;
 
-
-
     boot.initrd.kernelModules = [ "amdgpu" ];
     boot.supportedFilesystems = [ "ntfs" ];
 

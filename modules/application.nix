@@ -82,6 +82,9 @@
         #logitech control
         solaar
 
+        # minecraft
+        prismlauncher
+
         #cream api
         creaminstaller
 

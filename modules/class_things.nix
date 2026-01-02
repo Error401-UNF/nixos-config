@@ -2,6 +2,13 @@
 ...}:
 {
 
+    services.postgresql = {
+        enable = true;
+        initialScript = pkgs.writeText "init-sql-script" ''
+        CREATE ROLE postgres WITH SUPERUSER LOGIN PASSWORD 'mypassword';
+        -- The superuser 'postgres' will be created if it doesn't exist
+        '';
+    };
     environment.systemPackages = with pkgs; [
         zulu
 
@@ -14,6 +21,7 @@
 
 
         # databases
-        postgresql
+        #postgresql
+        #pgadmin4
     ];
 }
