@@ -30,7 +30,6 @@
         obsidian
         neovim
 
-
         # iso writer
         gnome-disk-utility
 
@@ -70,7 +69,7 @@
         # Music
         spotify
 
-        # Discord:
+        # Discord
         vesktop
 
         # Proton compatability
@@ -82,8 +81,9 @@
         #logitech control
         solaar
 
-        # minecraft
+        # launchers
         prismlauncher
+        heroic
 
         #cream api
         creaminstaller
@@ -98,5 +98,11 @@
         # video recording and editing
         obs-studio
         kdePackages.kdenlive
+
+        # virtual box
+        virtualbox
+
+        # ai
+        #inputs.nixpkgs-stable.legacyPackages.${system}.gpt4all
     ];
 }

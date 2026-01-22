@@ -4,7 +4,11 @@
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-        hyprland.url = "github:hyprwm/Hyprland";
+        nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.11";
+        hyprland = {
+            url = "github:hyprwm/Hyprland";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
         kando = {
             url = "github:kando-menu/kando";
             flake = false;
