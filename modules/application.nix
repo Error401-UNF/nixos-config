@@ -72,9 +72,6 @@
         # Discord
         vesktop
 
-        # Proton compatability
-        protonplus
-
         #Drive visuilization
         qdirstat
 
@@ -90,6 +87,9 @@
 
         # zoom
         zoom-us
+
+        #bottles
+        bottles
 
         # torrents :3
         qbittorrent

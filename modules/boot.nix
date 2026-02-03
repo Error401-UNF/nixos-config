@@ -1,4 +1,4 @@
-{...}:
+{pkgs, ...}:
 {
     # Bootloader.
     boot.loader.systemd-boot.enable = true;
@@ -9,6 +9,7 @@
         efiSupport = true;
     };
     boot.growPartition = true;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
 
     boot.initrd.kernelModules = [ "amdgpu" ];
     boot.supportedFilesystems = [ "ntfs" ];

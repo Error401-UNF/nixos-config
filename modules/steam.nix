@@ -1,4 +1,4 @@
-{...}:
+{config, pkgs, unstable, ...}:
 {
     # Steam
     programs.gamescope = {
@@ -12,4 +12,9 @@
         dedicatedServer.openFirewall = true;
         localNetworkGameTransfers.openFirewall = true;
     };
+
+    # proton plus on unstable
+    environment.systemPackages = with unstable; [
+        protonplus
+    ];
 }

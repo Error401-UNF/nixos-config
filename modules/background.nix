@@ -14,7 +14,7 @@
 
     programs.xfconf.enable = true;
     networking.firewall.checkReversePath = "loose";
-
+    environment.variables.ARRPC_EXTERNAL = "/home/aaronb/.config/arrpc/custom_games.json";
 
 
     xdg.portal = {

@@ -6,7 +6,7 @@
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.11";
         hyprland = {
-            url = "github:hyprwm/Hyprland";
+            url = "github:hyprwm/Hyprland/v0.53.3-b";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         kando = {
@@ -32,7 +32,7 @@
         };
     };
 
-    outputs = { self, nixpkgs, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -51,11 +51,22 @@
                     nixpkgs.overlays = [
                         (self: super: import ./flakes/kando.nix { inherit self super inputs; })
                         (self: super: import ./flakes/creamlinux.nix { inherit self super; })
+                        (self: super: {
+                            arrpc = super.arrpc.overrideAttrs (old: {
+                            postPatch = ''
+                                sed -i 's/^\[/\[{"aliases": [], "executables": [{"is_launcher": false, "name": "Endfield.exe", "os": "win32"}, {"is_launcher": false, "name": "endfield.exe", "os": "win32"}], "id": "1461154307171811401", "name": "Arknights: Endfield"},/' src/process/detectable.json
+                            '';
+                            });
+                        })
                     ];
                 }
             ];
             specialArgs = {
                 inherit inputs kando;
+                unstable = import nixunstable {
+                    system = "x86_64-linux";
+                    config.allowUnfree = true;
+                };
             };
         };
 
