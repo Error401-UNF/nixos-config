@@ -85,7 +85,7 @@
 
 
     # Automatic device mouting
-    #services.devmon.enable = true; # Automatic device mounting
+    services.devmon.enable = true; # Automatic device mounting
 
     # my persional extended drive
 
@@ -99,10 +99,10 @@
     #  ];
     #};
 
-    services.udev.extraRules = ''
-    # Disable Framework 16 Keyboard/Trackpad to stop ghost inputs
-    SUBSYSTEM=="usb", ATTRS{idVendor}=="32ac", ATTRS{idProduct}=="0012", ATTR{authorized}="0"
-  '';
+    #services.udev.extraRules = ''
+    ## Disable Framework 16 Keyboard/Trackpad to stop ghost inputs
+    #SUBSYSTEM=="usb", ATTRS{idVendor}=="32ac", ATTRS{idProduct}=="0012", #ATTR{authorized}="0"
+  #'';
 
 
     # Environment Variables
@@ -119,7 +119,11 @@
 
     # Localization (Time & Language)
     services.automatic-timezoned.enable = true; # Automatic timezone setting
-    services.geoclue2.geoProviderUrl = "https://api.beacondb.net/v1/geolocate";
+    services.geoclue2.enable = true;
+    services.geoclue2.enableModemGPS = true;
+    services.geoclue2.enableWifi = true;
+
+
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.extraLocaleSettings = { # Detailed locale settings
         LC_ADDRESS = "en_US.UTF-8";

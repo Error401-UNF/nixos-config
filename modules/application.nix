@@ -101,8 +101,5 @@
 
         # virtual box
         virtualbox
-
-        # ai
-        #inputs.nixpkgs-stable.legacyPackages.${system}.gpt4all
     ];
 }
