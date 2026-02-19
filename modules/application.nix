@@ -1,4 +1,4 @@
-{ pkgs,inputs, ... }:
+{ pkgs, ... }:
 
 {
     # all programs with gui's
@@ -100,7 +100,5 @@
         virtualbox
 
         texstudio
-
-        inputs.anime-games-launcher
     ];
 }

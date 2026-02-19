@@ -30,13 +30,17 @@
             url = "github:quickshell-mirror/quickshell";
             inputs.nixpkgs.follows = "nixunstable";
         };
+        aagl = {
+            url = "github:ezKEa/aagl-gtk-on-nix";
+            inputs.nixpkgs.follows = "nixunstable";
+        };
         anime-games-launcher = {
             url = "github:an-anime-team/anime-games-launcher/next";
             inputs.nixpkgs.follows = "nixunstable";
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, anime-games-launcher, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, anime-games-launcher, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -50,7 +54,13 @@
                 ./modules
                 home-manager.nixosModules.home-manager
                 nixos-hardware.nixosModules.framework-16-7040-amd
-
+                inputs.aagl.nixosModules.default
+                {
+                    imports = [ aagl.nixosModules.default ];
+                    nix.settings = aagl.nixConfig;
+                    programs.anime-games-launcher.enable = true;
+                    aagl.enableNixpkgsReleaseBranchCheck = false;
+                }
                 {
                     nixpkgs.overlays = [
                         (self: super: import ./flakes/kando.nix { inherit self super inputs; })
