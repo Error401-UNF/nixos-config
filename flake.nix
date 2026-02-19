@@ -30,9 +30,13 @@
             url = "github:quickshell-mirror/quickshell";
             inputs.nixpkgs.follows = "nixunstable";
         };
+        anime-games-launcher = {
+            url = "github:an-anime-team/anime-games-launcher/next";
+            inputs.nixpkgs.follows = "nixunstable";
+        };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, anime-games-launcher, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";

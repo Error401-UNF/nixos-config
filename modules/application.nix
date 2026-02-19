@@ -1,11 +1,8 @@
-{ pkgs, ... }:
+{ pkgs,inputs, ... }:
 
 {
     # all programs with gui's
-    programs.zoom-us.enable = true;
-    programs.obs-studio.plugins = with pkgs.obs-studio-plugins; [
-        obs-composite-blur
-    ];
+    #programs.zoom-us.enable = true;
 
     programs.firefox = {
       enable = true;
@@ -101,5 +98,9 @@
 
         # virtual box
         virtualbox
+
+        texstudio
+
+        inputs.anime-games-launcher
     ];
 }

@@ -9,6 +9,9 @@
         -- The superuser 'postgres' will be created if it doesn't exist
         '';
     };
+
+    nixpkgs.config.allowUnsupportedSystem = true;
+
     environment.systemPackages = with pkgs; [
         zulu
 
@@ -18,6 +21,7 @@
         cargo
         sqlite
         musl
+
 
 
         # databases
