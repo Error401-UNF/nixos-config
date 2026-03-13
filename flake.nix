@@ -23,7 +23,7 @@
             inputs.nixpkgs.follows = "nixunstable";
         };
         caelestia-cli = {
-            url = "github:caelestia-dots/cli";
+            url = "github:caelestia-dots/cli/v1.0.6";
             inputs.nixpkgs.follows = "nixunstable";
         };
         quickshell = {
