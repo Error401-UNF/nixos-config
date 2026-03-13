@@ -19,7 +19,7 @@
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         caelestia-shell = {
-            url = "github:caelestia-dots/shell";
+            url = "github:caelestia-dots/shell/v1.5.0";
             inputs.nixpkgs.follows = "nixunstable";
         };
         caelestia-cli = {
