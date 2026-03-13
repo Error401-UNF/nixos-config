@@ -20,7 +20,7 @@
 
     environment.systemPackages = with pkgs; [
         # Programing
-        vscode
+        #vscode
 
         # Development and notes
         kdePackages.kate
@@ -86,7 +86,7 @@
         zoom-us
 
         #bottles
-        bottles
+        #bottles
 
         # torrents :3
         qbittorrent

@@ -24,4 +24,10 @@
       . ~/oldbashrc/.bashrc
     '';
   };
+
+  home.pointerCursor = {
+    gtk.enable = true;
+    name = "cafealt";
+    size = 64;
+};
 }

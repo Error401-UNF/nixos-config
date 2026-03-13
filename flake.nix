@@ -6,7 +6,7 @@
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.11";
         hyprland = {
-            url = "github:hyprwm/Hyprland/v0.53.3-b";
+            url = "github:hyprwm/Hyprland/v0.54.2";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         kando = {

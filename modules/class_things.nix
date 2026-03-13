@@ -3,11 +3,8 @@
 {
 
     services.postgresql = {
-        enable = false;
-        initialScript = pkgs.writeText "init-sql-script" ''
-        CREATE ROLE postgres WITH SUPERUSER LOGIN PASSWORD 'mypassword';
-        -- The superuser 'postgres' will be created if it doesn't exist
-        '';
+        enable = true;
+        package = pkgs.postgresql_15;
     };
 
     nixpkgs.config.allowUnsupportedSystem = true;
@@ -25,7 +22,7 @@
 
 
         # databases
-        #postgresql
-        #pgadmin4
+        postgresql_15
+        pgadmin4
     ];
 }

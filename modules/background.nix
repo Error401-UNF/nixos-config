@@ -112,6 +112,7 @@
 
         # spotify
         spicetify-cli
+        sptlrx
 
         # vpn
         wireguard-tools
