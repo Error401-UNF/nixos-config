@@ -27,7 +27,12 @@
 
   home.pointerCursor = {
     gtk.enable = true;
+    x11.enable = true;
     name = "cafealt";
     size = 64;
-};
+    # This points Nix to your local folder and "installs" it
+    package = pkgs.runCommand "local-cursor-theme" {} ''
+      mkdir -p $out/share/icons/cafealt
+      cp -r /home/aaronb/.icons/cafealt/* $out/share/icons/cafealt/
+    '';
 }

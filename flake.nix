@@ -5,9 +5,10 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.11";
+        nixpkgs-caelestia.url = "github:NixOS/nixpkgs/e777a6e23a48f8310cf5c2b0d51ced440f7e3e57";
         hyprland = {
             url = "github:hyprwm/Hyprland/v0.54.2";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs.nixpkgs.follows = "nixunstable";
         };
         kando = {
             url = "github:kando-menu/kando";
@@ -19,28 +20,24 @@
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         caelestia-shell = {
-            url = "github:caelestia-dots/shell/v1.5.0";
-            inputs.nixpkgs.follows = "nixunstable";
+            url = "github:caelestia-dots/shell";
+            inputs.nixpkgs.follows = "nixpkgs-caelestia";
         };
         caelestia-cli = {
-            url = "github:caelestia-dots/cli/v1.0.6";
-            inputs.nixpkgs.follows = "nixunstable";
+            url = "github:caelestia-dots/cli/v1.0.5";
+            inputs.nixpkgs.follows = "nixpkgs-caelestia";
         };
         quickshell = {
             url = "github:quickshell-mirror/quickshell";
-            inputs.nixpkgs.follows = "nixunstable";
+            inputs.nixpkgs.follows = "nixpkgs";
         };
         aagl = {
             url = "github:ezKEa/aagl-gtk-on-nix";
             inputs.nixpkgs.follows = "nixunstable";
         };
-        anime-games-launcher = {
-            url = "github:an-anime-team/anime-games-launcher/next";
-            inputs.nixpkgs.follows = "nixunstable";
-        };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, anime-games-launcher, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
