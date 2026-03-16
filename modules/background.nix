@@ -117,5 +117,8 @@
         # vpn
         wireguard-tools
 
+        # anime
+        ani-cli
+
     ];
 }

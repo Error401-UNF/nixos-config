@@ -57,6 +57,7 @@
                     nix.settings = aagl.nixConfig;
                     programs.anime-games-launcher.enable = true;
                     aagl.enableNixpkgsReleaseBranchCheck = false;
+                    home-manager.users.aaronb = import ./flakes/home.nix;
                 }
                 {
                     nixpkgs.overlays = [

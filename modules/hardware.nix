@@ -1,4 +1,4 @@
-{pkgs, ... }:
+{pkgs, lib, ... }:
 {
     # Hardware and drivers
     hardware = {
@@ -110,6 +110,7 @@
         LIBVA_DRIVER_NAME = "radeonsi";
         NIXOS_OZONE_WL = "1";
         ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+        XCURSOR_PATH = lib.mkForce "$HOME/.icons";
     };
 
     # Localization (Time & Language)
