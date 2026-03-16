@@ -36,45 +36,36 @@
     x11.enable = true;
     name = "cafealt";
     size = 64;
-    package = pkgs.runCommand "cafealt-cursor-64px" {
-      nativeBuildInputs = [
-        pkgs.xcur2png
-        pkgs.xorg.xcursorgen
-        pkgs.gnused
-        pkgs.coreutils
-        pkgs.imagemagick # Added for physical upscaling
-      ];
-    } ''
-      mkdir -p $out/share/icons/cafealt/cursors
-      SRC_DIR=${./.icons/cafealt}
+    package = pkgs.runCommand "cafealt-cursor" {
+    nativeBuildInputs = [
+      pkgs.xcur2png
+      pkgs.xorg.xcursorgen
+      pkgs.gnused
+      pkgs.coreutils
+      pkgs.imagemagick
+    ];
+  } ''
+    mkdir -p $out/share/icons/cafealt/cursors
+    SRC_DIR=${./.icons/cafealt}
 
-      cp $SRC_DIR/index.theme $out/share/icons/cafealt/
+    cp $SRC_DIR/index.theme $out/share/icons/cafealt/
 
-      for cursor in $SRC_DIR/cursors/*; do
-        filename=$(basename "$cursor")
-        mkdir -p "work_$filename"
-        cd "work_$filename"
-
-        # 1. Deconstruct
-        xcur2png -n "$cursor"
-
-        if [ -f "$filename.conf" ]; then
-          # 2. Physically upscale the PNGs to 64px
-          # This uses point-sampling (nearest neighbor) to keep the pixel art look
-          for png in *.png; do
-            magick "$png" -scale 64x64 "$png"
-          done
-
-          # 3. Update the config file to reflect the new 64px size
-          sed -i 's/^32/64/' "$filename.conf"
-
-          # 4. Reconstruct the binary
-          xcursorgen "$filename.conf" "$out/share/icons/cafealt/cursors/$filename"
-        else
-          cp -P "$cursor" "$out/share/icons/cafealt/cursors/$filename"
-        fi
-        cd ..
-      done
-    '';
+    for cursor in $(find $SRC_DIR/cursors -maxdepth 1 -type f); do
+      filename=$(basename "$cursor")
+      mkdir -p "work_$filename"
+      cd "work_$filename"
+      ${pkgs.xcur2png}/bin/xcur2png "$cursor" -d .
+      if [ -f "$filename.conf" ]; then
+        for png in *.png; do
+          magick "$png" -scale 40x40 "$png"
+        done
+        sed -i 's/^[0-9]\+/40/' "$filename.conf"
+        xcursorgen "$filename.conf" "$out/share/icons/cafealt/cursors/$filename"
+      else
+        cp -P "$cursor" "$out/share/icons/cafealt/cursors/$filename"
+      fi
+      cd ..
+    done
+  '';
   };
 }

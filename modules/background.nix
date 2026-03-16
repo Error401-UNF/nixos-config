@@ -59,6 +59,7 @@
         fprintd
         hyprshot
         hypridle
+        hyprcursor
 
         # Idle Inhibitors
         wljoywake
