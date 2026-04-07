@@ -36,13 +36,13 @@
             inputs.nixpkgs.follows = "nixunstable";
         };
 
-        ani-cli = {
+        ani-cli-src = {
             url = "github:pystardust/ani-cli";
             flake = false;
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, ani-cli, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, ani-cli-src, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -73,6 +73,14 @@
                             postPatch = ''
                                 sed -i 's/^\[/\[{"aliases": [], "executables": [{"is_launcher": false, "name": "Endfield.exe", "os": "win32"}, {"is_launcher": false, "name": "endfield.exe", "os": "win32"}], "id": "1461154307171811401", "name": "Arknights: Endfield"},/' src/process/detectable.json
                             '';
+                            });
+                        })
+                        (final: prev: {
+                            ani-cli = prev.ani-cli.overrideAttrs (oldAttrs: {
+                                src = ani-cli-src;
+                                # If the version changed significantly, you might need to
+                                # update the version string manually for clarity
+                                version = "master";
                             });
                         })
                     ];

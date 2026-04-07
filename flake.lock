@@ -22,7 +22,7 @@
         "type": "github"
       }
     },
-    "ani-cli": {
+    "ani-cli-src": {
       "flake": false,
       "locked": {
         "lastModified": 1775510824,
@@ -760,7 +760,7 @@
     "root": {
       "inputs": {
         "aagl": "aagl",
-        "ani-cli": "ani-cli",
+        "ani-cli-src": "ani-cli-src",
         "caelestia-cli": "caelestia-cli",
         "caelestia-shell": "caelestia-shell_2",
         "home-manager": "home-manager",

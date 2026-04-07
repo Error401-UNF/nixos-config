@@ -20,8 +20,8 @@
   gtk = {
     enable = true;
     cursorTheme = {
-      name = "cafealt";
-      size = 64;
+      name = "cafe32";
+      size = 32;
     };
   };
   programs.bash = {
