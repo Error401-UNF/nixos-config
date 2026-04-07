@@ -7,7 +7,7 @@
         nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.11";
         nixpkgs-caelestia.url = "github:NixOS/nixpkgs/e777a6e23a48f8310cf5c2b0d51ced440f7e3e57";
         hyprland = {
-            url = "github:hyprwm/Hyprland/v0.54.2";
+            url = "github:hyprwm/Hyprland/v0.54.3";
             inputs.nixpkgs.follows = "nixunstable";
         };
         kando = {
@@ -21,23 +21,28 @@
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         caelestia-shell = {
             url = "github:caelestia-dots/shell";
-            inputs.nixpkgs.follows = "nixpkgs-caelestia";
+            inputs.nixpkgs.follows = "nixunstable";
         };
         caelestia-cli = {
-            url = "github:caelestia-dots/cli/v1.0.5";
-            inputs.nixpkgs.follows = "nixpkgs-caelestia";
+            url = "github:caelestia-dots/cli";
+            inputs.nixpkgs.follows = "nixunstable";
         };
         quickshell = {
             url = "github:quickshell-mirror/quickshell";
-            inputs.nixpkgs.follows = "nixpkgs";
+            inputs.nixpkgs.follows = "nixunstable";
         };
         aagl = {
             url = "github:ezKEa/aagl-gtk-on-nix";
             inputs.nixpkgs.follows = "nixunstable";
         };
+
+        ani-cli = {
+            url = "github:pystardust/ani-cli";
+            flake = false;
+        };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, ani-cli, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
