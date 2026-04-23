@@ -25,7 +25,6 @@
         # Development and notes
         kdePackages.kate
         obsidian
-        neovim
 
         # iso writer
         gnome-disk-utility
@@ -53,14 +52,8 @@
         # System monitor
         btop
 
-        # Office
-        libreoffice
-        hunspell # spell checker
-
         # Browsers
         firefox
-        chromium
-        freetube
         tor-browser
 
         # Music
@@ -77,28 +70,15 @@
 
         # launchers
         prismlauncher
-        heroic
 
         #cream api
         creaminstaller
 
-        # zoom
-        zoom-us
-
-        #bottles
-        #bottles
-
         # torrents :3
         qbittorrent
-        protonvpn-gui
 
         # video recording and editing
         obs-studio
         kdePackages.kdenlive
-
-        # virtual box
-        virtualbox
-
-        texstudio
     ];
 }

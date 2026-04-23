@@ -19,8 +19,6 @@
         sqlite
         musl
 
-
-
         # databases
         postgresql_15
         pgadmin4

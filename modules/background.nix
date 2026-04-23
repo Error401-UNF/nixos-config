@@ -102,7 +102,7 @@
 
         # Persona modding
         vkd3d-proton
-        terraria-server
+        #terraria-server
 
         # acer hub nonsense
         fwupd
@@ -113,7 +113,6 @@
 
         # spotify
         spicetify-cli
-        sptlrx
 
         # vpn
         wireguard-tools

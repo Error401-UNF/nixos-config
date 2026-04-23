@@ -78,8 +78,6 @@
                         (final: prev: {
                             ani-cli = prev.ani-cli.overrideAttrs (oldAttrs: {
                                 src = ani-cli-src;
-                                # If the version changed significantly, you might need to
-                                # update the version string manually for clarity
                                 version = "master";
                             });
                         })

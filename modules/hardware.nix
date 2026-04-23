@@ -87,8 +87,6 @@
     # Automatic device mouting
     services.devmon.enable = true; # Automatic device mounting
 
-    # my persional extended drive
-
     fileSystems."/run/media/aaronb/Game-dir" = {
       device = "UUID=dd6c0037-7053-4d80-8ba2-7b6e4fc08f1e";
       fsType = "ext4";
@@ -105,7 +103,7 @@
     environment.sessionVariables = {
         # Sets the default Vulkan ICD to AMDVLK.
         # uncomment for clare if its not fixed
-       # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
+        # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
         MOZ_ENABLE_WAYLAND = "1";
         LIBVA_DRIVER_NAME = "radeonsi";
         NIXOS_OZONE_WL = "1";
