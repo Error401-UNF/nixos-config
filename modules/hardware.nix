@@ -43,13 +43,6 @@
     services.displayManager.sddm = {
         enable = true;
         wayland.enable = true; # Enable SDDM to run on Wayland
-
-        settings = {
-          Autologin = {
-            Session = "hyprland.desktop";
-            User = "aaronb";
-          };
-        };
     };
 
 

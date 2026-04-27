@@ -4,8 +4,6 @@
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-        nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.11";
-        nixpkgs-caelestia.url = "github:NixOS/nixpkgs/e777a6e23a48f8310cf5c2b0d51ced440f7e3e57";
         hyprland = {
             url = "github:hyprwm/Hyprland/v0.54.3";
             inputs.nixpkgs.follows = "nixunstable";

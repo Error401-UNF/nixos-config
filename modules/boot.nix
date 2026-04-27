@@ -30,13 +30,6 @@
 
 
     networking.hostName = "nixos";
-
-    # AutoLogin
-    services.logind.settings.Login = {
-        HandleLidSwitchDocked = "ignore";
-        HandleLidSwitchExternalPower = "ignore";
-        HandleLidSwitch = "ignore";
-    };
     # Allow unfree packages
     nixpkgs.config = {
         allowUnfree = true;
