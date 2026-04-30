@@ -18,15 +18,11 @@
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         caelestia-shell = {
-            url = "github:caelestia-dots/shell";
+            url = "github:caelestia-dots/shell/v1.6.1";
             inputs.nixpkgs.follows = "nixunstable";
         };
         caelestia-cli = {
-            url = "github:caelestia-dots/cli";
-            inputs.nixpkgs.follows = "nixunstable";
-        };
-        quickshell = {
-            url = "github:quickshell-mirror/quickshell";
+            url = "github:caelestia-dots/cli/v1.0.7";
             inputs.nixpkgs.follows = "nixunstable";
         };
         aagl = {
@@ -40,7 +36,7 @@
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, quickshell, aagl, ani-cli-src, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, aagl, ani-cli-src, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
