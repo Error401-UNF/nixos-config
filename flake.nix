@@ -4,14 +4,8 @@
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-        hyprland = {
-            url = "github:hyprwm/Hyprland/v0.54.3";
-            inputs.nixpkgs.follows = "nixunstable";
-        };
-        kando = {
-            url = "github:kando-menu/kando";
-            flake = false;
-        };
+        nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+        hyprland.url = "github:hyprwm/Hyprland/v0.54.3";
         home-manager = {
             url = "github:nix-community/home-manager/release-25.11";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +30,7 @@
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, kando, caelestia-shell, aagl, ani-cli-src, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, caelestia-shell, aagl, ani-cli-src, nix-cachyos-kernel, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -60,7 +54,6 @@
                 }
                 {
                     nixpkgs.overlays = [
-                        (self: super: import ./flakes/kando.nix { inherit self super inputs; })
                         (self: super: import ./flakes/creamlinux.nix { inherit self super; })
                         (self: super: {
                             arrpc = super.arrpc.overrideAttrs (old: {
@@ -75,11 +68,13 @@
                                 version = "master";
                             });
                         })
+                        nix-cachyos-kernel.overlays.default
+
                     ];
                 }
             ];
             specialArgs = {
-                inherit inputs kando;
+                inherit inputs;
                 unstable = import nixunstable {
                     system = "x86_64-linux";
                     config.allowUnfree = true;
@@ -92,7 +87,7 @@
                 inherit pkgs;
                 modules = [ ./flakes/home.nix ];
                 extraSpecialArgs = {
-                    inherit inputs kando;
+                    inherit inputs;
                 };
             };
         };
