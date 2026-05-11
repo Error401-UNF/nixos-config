@@ -1,11 +1,5 @@
-{pkgs,
-...}:
+{pkgs, ...}:
 {
-
-    services.postgresql = {
-        enable = true;
-        package = pkgs.postgresql_15;
-    };
 
     nixpkgs.config.allowUnsupportedSystem = true;
 
@@ -18,9 +12,5 @@
         cargo
         sqlite
         musl
-
-        # databases
-        postgresql_15
-        pgadmin4
     ];
 }

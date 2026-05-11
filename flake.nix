@@ -12,16 +12,18 @@
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         caelestia-shell = {
-            url = "github:caelestia-dots/shell/v1.6.1";
-            inputs.nixpkgs.follows = "nixunstable";
+            url = "github:caelestia-dots/shell/v1.6.2";
         };
         caelestia-cli = {
-            url = "github:caelestia-dots/cli/v1.0.7";
-            inputs.nixpkgs.follows = "nixunstable";
+            url = "github:caelestia-dots/cli/v1.0.8";
         };
         aagl = {
             url = "github:ezKEa/aagl-gtk-on-nix";
             inputs.nixpkgs.follows = "nixunstable";
+        };
+        arrpc-src = {
+            url = "github:OpenAsar/arrpc/3.7.0";
+            flake = false;
         };
 
         ani-cli-src = {
@@ -30,7 +32,7 @@
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, caelestia-shell, aagl, ani-cli-src, nix-cachyos-kernel, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, caelestia-shell, aagl, ani-cli-src, nix-cachyos-kernel, arrpc-src, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -54,22 +56,14 @@
                 }
                 {
                     nixpkgs.overlays = [
-                        (self: super: import ./flakes/creamlinux.nix { inherit self super; })
-                        (self: super: {
-                            arrpc = super.arrpc.overrideAttrs (old: {
-                            postPatch = ''
-                                sed -i 's/^\[/\[{"aliases": [], "executables": [{"is_launcher": false, "name": "Endfield.exe", "os": "win32"}, {"is_launcher": false, "name": "endfield.exe", "os": "win32"}], "id": "1461154307171811401", "name": "Arknights: Endfield"},/' src/process/detectable.json
-                            '';
-                            });
-                        })
+                        nix-cachyos-kernel.overlays.pinned
+                        (self: super: import ./flakes/creamlinux.nix { inherit pkgs; })
                         (final: prev: {
                             ani-cli = prev.ani-cli.overrideAttrs (oldAttrs: {
                                 src = ani-cli-src;
                                 version = "master";
                             });
                         })
-                        nix-cachyos-kernel.overlays.default
-
                     ];
                 }
             ];
@@ -78,6 +72,23 @@
                 unstable = import nixunstable {
                     system = "x86_64-linux";
                     config.allowUnfree = true;
+                    overlays = [
+                    (final: prev: {
+                        arrpc = (prev.arrpc.overrideAttrs (oldAttrs: rec {
+                        version = "3.7.0";
+                        src = arrpc-src;
+                        npmDepsHash = "sha256-GNXQLOTuu+7QWjx1Y+eaAon70jj7XC3p5a7z7qJOB+Q=";
+                        npmDeps = oldAttrs.npmDeps.overrideAttrs (oldNpmAttrs: {
+                            name = "arrpc-3.7.0-npm-deps";
+                            inherit src;
+                            hash = npmDepsHash;
+                        });
+                       postPatch = (oldAttrs.postPatch or "") + ''
+                        sed -i 's/^\[/\[{"aliases": [], "executables": [{"is_launcher": false, "name": "Silksong", "os": "linux"}], "id": "1030300", "name": "Hollow Knight Silksong"},/' src/process/detectable.json
+                        '';
+                        }));
+                    })
+                    ];
                 };
             };
         };

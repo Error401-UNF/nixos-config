@@ -1,4 +1,4 @@
-{pkgs, unstable, ...}:
+{pkgs, unstable, nix-cachyos-kernel, ...}:
 {
     # Bootloader.
     boot.loader.systemd-boot.enable = true;
@@ -9,7 +9,7 @@
         efiSupport = true;
     };
     boot.growPartition = true;
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
     boot.initrd.kernelModules = [ "amdgpu" "ntsync" ];
     boot.supportedFilesystems = [ "ntfs" ];

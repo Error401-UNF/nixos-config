@@ -17,5 +17,6 @@
     environment.systemPackages = with unstable; [
         protonplus
         vscode
+        arrpc
     ];
 }

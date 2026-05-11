@@ -14,7 +14,6 @@
 
     programs.xfconf.enable = true;
     networking.firewall.checkReversePath = "loose";
-    environment.variables.ARRPC_EXTERNAL = "/home/aaronb/.config/arrpc/custom_games.json";
 
 
     xdg.portal = {
@@ -37,9 +36,10 @@
     environment.systemPackages = with pkgs; [
         # Background Processes
         nil
-        arrpc
         udisks
         zip
+        amdgpu_top
+        dpms-off
 
         # desktop portals to unsandbox items
         xdg-desktop-portal-gtk
@@ -76,9 +76,6 @@
 
         # Home-Manager
         home-manager
-
-        # kando
-        kando
 
         # File Manager
         xfce.thunar-volman

@@ -61,6 +61,7 @@
 
         # Discord
         vesktop
+        equicord
 
         #Drive visuilization
         qdirstat
@@ -70,9 +71,6 @@
 
         # launchers
         prismlauncher
-
-        #cream api
-        creaminstaller
 
         # torrents :3
         qbittorrent
