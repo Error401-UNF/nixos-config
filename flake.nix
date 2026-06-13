@@ -2,24 +2,20 @@
     description = "Aaron's NixOS";
 
     inputs = {
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-        hyprland.url = "github:hyprwm/Hyprland/v0.54.3";
+        hyprland.url = "github:hyprwm/Hyprland";
         home-manager = {
-            url = "github:nix-community/home-manager/release-25.11";
+            url = "github:nix-community/home-manager/release-26.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         caelestia-shell = {
-            url = "github:caelestia-dots/shell/v1.6.2";
+            url = "github:caelestia-dots/shell/v2.0.2";
         };
         caelestia-cli = {
             url = "github:caelestia-dots/cli/v1.0.8";
-        };
-        aagl = {
-            url = "github:ezKEa/aagl-gtk-on-nix";
-            inputs.nixpkgs.follows = "nixunstable";
         };
         arrpc-src = {
             url = "github:OpenAsar/arrpc/3.7.0";
@@ -27,12 +23,12 @@
         };
 
         ani-cli-src = {
-            url = "github:pystardust/ani-cli";
+            url = "github:pystardust/ani-cli/coolans_patches";
             flake = false;
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, caelestia-shell, aagl, ani-cli-src, nix-cachyos-kernel, arrpc-src, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, caelestia-shell, ani-cli-src, nix-cachyos-kernel, arrpc-src, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -46,12 +42,7 @@
                 ./modules
                 home-manager.nixosModules.home-manager
                 nixos-hardware.nixosModules.framework-16-7040-amd
-                inputs.aagl.nixosModules.default
                 {
-                    imports = [ aagl.nixosModules.default ];
-                    nix.settings = aagl.nixConfig;
-                    programs.anime-games-launcher.enable = true;
-                    aagl.enableNixpkgsReleaseBranchCheck = false;
                     home-manager.users.aaronb = import ./flakes/home.nix;
                 }
                 {

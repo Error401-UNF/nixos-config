@@ -40,6 +40,7 @@
         zip
         amdgpu_top
         dpms-off
+        openssl
 
         # desktop portals to unsandbox items
         xdg-desktop-portal-gtk
@@ -96,6 +97,7 @@
         unixtools.xxd
         xorg.xwininfo
         mangohud
+        wine-wayland
 
         # Persona modding
         vkd3d-proton
