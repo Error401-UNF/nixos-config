@@ -5,17 +5,17 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-        hyprland.url = "github:hyprwm/Hyprland";
+        hyprland.url = "github:hyprwm/Hyprland/v0.55.4";
         home-manager = {
             url = "github:nix-community/home-manager/release-26.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         caelestia-shell = {
-            url = "github:caelestia-dots/shell/v2.0.2";
+            url = "github:caelestia-dots/shell/v2.0.3";
         };
         caelestia-cli = {
-            url = "github:caelestia-dots/cli/v1.0.8";
+            url = "github:caelestia-dots/cli/v1.1.0";
         };
         arrpc-src = {
             url = "github:OpenAsar/arrpc/3.7.0";
@@ -26,9 +26,10 @@
             url = "github:pystardust/ani-cli/coolans_patches";
             flake = false;
         };
+        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.1";
     };
 
-    outputs = { self, nixpkgs, nixunstable, home-manager, nixos-hardware, hyprland, caelestia-shell, ani-cli-src, nix-cachyos-kernel, arrpc-src, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, home-manager, nixos-hardware, hyprland, caelestia-shell, ani-cli-src, nix-cachyos-kernel, arrpc-src, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";

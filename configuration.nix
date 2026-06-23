@@ -7,7 +7,7 @@
 # collect garbage
 # sudo nix-collect-garbage -d
 
-{inputs, pkgs, ...}:
+{inputs, pkgs, lib,...}:
 
 {
     imports =
@@ -37,17 +37,21 @@
     home-manager.useUserPackages = true;
     home-manager.useGlobalPkgs = true;
 
-
+    environment.pathsToLink = [
+      "/share/hypr"
+    ];
+    environment.systemPackages = [
+      inputs.mass-combat-app.packages.${pkgs.system}.default
+    ];
     # hyperland
     programs.hyprland = {
       enable = true;
-      package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-      portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
+      package = lib.mkForce inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
+      portalPackage = lib.mkForce inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
       xwayland.enable = true;
     };
 
 
 
-
-    system.stateVersion = "25.05";
+    system.stateVersion = "26.05";
 }

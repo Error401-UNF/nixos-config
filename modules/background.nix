@@ -2,7 +2,7 @@
 {
     # background options
     # Thunar plugin connecting
-    programs.thunar.plugins = with pkgs.xfce; [
+    programs.thunar.plugins = with pkgs; [
         thunar-archive-plugin
         thunar-volman
     ];
@@ -79,8 +79,8 @@
         home-manager
 
         # File Manager
-        xfce.thunar-volman
-        xfce.thunar-archive-plugin
+        thunar-volman
+        thunar-archive-plugin
         file-roller
         unzip
 
@@ -89,13 +89,13 @@
         gh
 
         # Display Detection and Control
-        xorg.xrandr
+        xrandr
 
         # Proton compatability
         yad
         xdotool
         unixtools.xxd
-        xorg.xwininfo
+        xwininfo
         mangohud
         wine-wayland
 

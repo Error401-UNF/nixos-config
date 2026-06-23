@@ -38,7 +38,7 @@
         zsh
 
         # File Manager
-        xfce.thunar
+        thunar
 
         # Display Detection and Control
         lact # AMDGPU Controller
@@ -78,5 +78,7 @@
         # video recording and editing
         obs-studio
         kdePackages.kdenlive
+
+        tigervnc
     ];
 }
