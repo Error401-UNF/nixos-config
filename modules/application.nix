@@ -20,7 +20,7 @@
 
     environment.systemPackages = with pkgs; [
         # Programing
-        #vscode
+        steam
 
         # Development and notes
         kdePackages.kate
@@ -61,7 +61,6 @@
 
         # Discord
         vesktop
-        equicord
 
         #Drive visuilization
         qdirstat
@@ -79,6 +78,7 @@
         obs-studio
         kdePackages.kdenlive
 
+        # vnc viewer
         tigervnc
     ];
 }

@@ -15,19 +15,12 @@
     programs.xfconf.enable = true;
     networking.firewall.checkReversePath = "loose";
 
-
     xdg.portal = {
         enable = true;
         config.common.default = "*";
         extraPortals = [ pkgs. xdg-desktop-portal-gtk ];
     };
-
-
     services.flatpak.enable = true;
-
-    # Firefox opengl fix
-    programs.turbovnc.ensureHeadlessSoftwareOpenGL = true;
-    services.picom.vSync = true;
 
     # pulseaudio
     nixpkgs.config.pulseaudio = true;
@@ -38,19 +31,10 @@
         nil
         udisks
         zip
-        amdgpu_top
-        dpms-off
         openssl
 
         # desktop portals to unsandbox items
         xdg-desktop-portal-gtk
-
-        # Languages
-        python3
-        gcc
-        vscode-extensions.rust-lang.rust-analyzer
-        rustup
-        cargo
 
         # Hyprland
         dunst
@@ -61,6 +45,7 @@
         hyprshot
         hypridle
         hyprcursor
+        hyprlauncher
 
         # Idle Inhibitors
         wljoywake
@@ -73,10 +58,8 @@
 
         # Terminal
         dotacat
+        fish
         fastfetch
-
-        # Home-Manager
-        home-manager
 
         # File Manager
         thunar-volman
@@ -84,40 +67,37 @@
         file-roller
         unzip
 
-        # Github
+        # Git
         git
-        gh
 
         # Display Detection and Control
         xrandr
 
         # Proton compatability
-        yad
-        xdotool
-        unixtools.xxd
-        xwininfo
+        #yad
+        #xdotool
+
+
+        #xwininfo
         mangohud
-        wine-wayland
 
         # Persona modding
         vkd3d-proton
-        #terraria-server
 
         # acer hub nonsense
         fwupd
         wlr-randr
 
         # dev environments
-        direnv
+        #direnv
 
         # spotify
-        spicetify-cli
+        #spicetify-cli
 
         # vpn
         wireguard-tools
 
         # anime
         ani-cli
-
     ];
 }

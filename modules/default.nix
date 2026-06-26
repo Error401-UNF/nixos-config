@@ -9,6 +9,6 @@
           ./steam.nix
           ./boot.nix
           ./class_things.nix
-          ./caelestia.nix
+          ./noctalia.nix
      ];
 }

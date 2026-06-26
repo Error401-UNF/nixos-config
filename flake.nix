@@ -11,11 +11,9 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        caelestia-shell = {
-            url = "github:caelestia-dots/shell/v2.0.3";
-        };
-        caelestia-cli = {
-            url = "github:caelestia-dots/cli/v1.1.0";
+        noctalia = {
+            url = "github:noctalia-dev/noctalia/legacy-v4";
+            inputs.nixpkgs.follows = "nixpkgs";
         };
         arrpc-src = {
             url = "github:OpenAsar/arrpc/3.7.0";
@@ -26,10 +24,14 @@
             url = "github:pystardust/ani-cli/coolans_patches";
             flake = false;
         };
-        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.1";
+        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.2";
+        creamlinux-installer = {
+            url = "github:Novattz/creamlinux-installer";
+            flake = false;
+        };
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, home-manager, nixos-hardware, hyprland, caelestia-shell, ani-cli-src, nix-cachyos-kernel, arrpc-src, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, home-manager, nixos-hardware, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -44,12 +46,8 @@
                 home-manager.nixosModules.home-manager
                 nixos-hardware.nixosModules.framework-16-7040-amd
                 {
-                    home-manager.users.aaronb = import ./flakes/home.nix;
-                }
-                {
                     nixpkgs.overlays = [
                         nix-cachyos-kernel.overlays.pinned
-                        (self: super: import ./flakes/creamlinux.nix { inherit pkgs; })
                         (final: prev: {
                             ani-cli = prev.ani-cli.overrideAttrs (oldAttrs: {
                                 src = ani-cli-src;
@@ -81,16 +79,6 @@
                         }));
                     })
                     ];
-                };
-            };
-        };
-
-        homeConfigurations = {
-            aaronb = home-manager.lib.homeManagerConfiguration {
-                inherit pkgs;
-                modules = [ ./flakes/home.nix ];
-                extraSpecialArgs = {
-                    inherit inputs;
                 };
             };
         };

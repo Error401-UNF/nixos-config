@@ -15,7 +15,6 @@
 
     # proton plus on unstable
     environment.systemPackages = with unstable; [
-        steam
         protonplus
         vscode
         arrpc
