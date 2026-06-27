@@ -2,21 +2,12 @@
 
 {
     # all programs with gui's
-    #programs.zoom-us.enable = true;
-
-    programs.firefox = {
-      enable = true;
-      package = pkgs.firefox.override {
-        cfg = {
-          # Enables native Wayland support, necessary for Hyprland/VAAPI
-          enableWayland = true;
-          # Enables VAAPI support for video decoding
-          vaapiSupport = true;
-          # Ensures the correct VAAPI driver is used for newer hardware
-          commandLineSupport = true;
-        };
-      };
+    xdg.mime.defaultApplications = {
+      "text/html" = "waterfox.desktop";
+      "x-scheme-handler/http" = "waterfox.desktop";
+      "x-scheme-handler/https" = "waterfox.desktop";
     };
+
 
     environment.systemPackages = with pkgs; [
         # Programing
@@ -44,8 +35,8 @@
         lact # AMDGPU Controller
 
         # Media loader
-        photoqt
-        mplayer
+        image-roll
+        cine
         zathura
         audacious
 
@@ -53,7 +44,6 @@
         btop
 
         # Browsers
-        firefox
         tor-browser
 
         # Music
@@ -75,8 +65,8 @@
         qbittorrent
 
         # video recording and editing
-        obs-studio
-        kdePackages.kdenlive
+        #obs-studio
+        #kdePackages.kdenlive
 
         # vnc viewer
         tigervnc

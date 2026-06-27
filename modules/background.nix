@@ -8,18 +8,9 @@
     ];
 
     # disk mangment progrems
-    services.gvfs.enable = true;
-    services.tumbler.enable = true;
     services.udisks2.enable = true;
 
-    programs.xfconf.enable = true;
-    networking.firewall.checkReversePath = "loose";
-
-    xdg.portal = {
-        enable = true;
-        config.common.default = "*";
-        extraPortals = [ pkgs. xdg-desktop-portal-gtk ];
-    };
+    # allow for non nixed packages/programs
     services.flatpak.enable = true;
 
     # pulseaudio
@@ -33,15 +24,9 @@
         zip
         openssl
 
-        # desktop portals to unsandbox items
-        xdg-desktop-portal-gtk
-
         # Hyprland
-        dunst
-        rofi
         wayland
         wayland-protocols
-        fprintd
         hyprshot
         hypridle
         hyprcursor
@@ -49,6 +34,7 @@
 
         # Idle Inhibitors
         wljoywake
+        wayland-pipewire-idle-inhibit
         wlinhibit
 
         # Audio and bluetooth
@@ -74,11 +60,6 @@
         xrandr
 
         # Proton compatability
-        #yad
-        #xdotool
-
-
-        #xwininfo
         mangohud
 
         # Persona modding
@@ -87,12 +68,6 @@
         # acer hub nonsense
         fwupd
         wlr-randr
-
-        # dev environments
-        #direnv
-
-        # spotify
-        #spicetify-cli
 
         # vpn
         wireguard-tools
