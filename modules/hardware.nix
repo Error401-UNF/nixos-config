@@ -5,14 +5,7 @@
       graphics = {
         enable = true;
         enable32Bit = true;
-#        extraPackages = [pkgs.vkd3d];
       };
-
- #     amdgpu = {
- #       overdrive.enable = true;
- #       initrd.enable = true;
- #       opencl.enable = true;
- #     };
 
 
       # Peripherals & Firmware
@@ -20,7 +13,6 @@
         enable = true;
         powerOnBoot = true;
       };
-      steam-hardware.enable = true;
       logitech.wireless.enable = true;
       enableAllFirmware = true;
     };
@@ -51,6 +43,7 @@
         upower # Package for power management (used by UPower service)
     ];
     services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
+    hardware.cpu.intel.updateMicrocode = true;
 
 
     # Security and Authentication
@@ -62,34 +55,9 @@
     security.polkit.enable = true; # Policy kit for administrative tasks
 
 
-    # Printing
-    /*
-    services.printing.enable = true;
-    services.printing.drivers = [ pkgs.canon-cups-ufr2 pkgs.gutenprint ];
-    services.avahi = { # For network printing discovery (mDNS/Bonjour)
-        enable = true;
-        nssmdns4 = true;
-        openFirewall = true;
-    };
-    */
-
 
     # Automatic device mouting
     services.devmon.enable = true; # Automatic device mounting
-
-
-    # Environment Variables
-
-    environment.sessionVariables = {
-        # Sets the default Vulkan ICD to AMDVLK.
-        # uncomment for clare if its not fixed
-        # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
- #       MOZ_ENABLE_WAYLAND = "1";
-#        LIBVA_DRIVER_NAME = "radeonsi";
-  #      NIXOS_OZONE_WL = "1";
-   #     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
-        #XCURSOR_PATH = lib.mkForce "$HOME/.icons";
-    };
 
     # Localization (Time & Language)
     services.automatic-timezoned.enable = true; # Automatic timezone setting

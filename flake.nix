@@ -6,10 +6,6 @@
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
         hyprland.url = "github:hyprwm/Hyprland/v0.55.4";
-        home-manager = {
-            url = "github:nix-community/home-manager/release-26.05";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia = {
             url = "github:noctalia-dev/noctalia/legacy-v4";
@@ -31,7 +27,7 @@
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, home-manager, nixos-hardware, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -43,8 +39,6 @@
             modules = [
                 ./configuration.nix
                 ./modules
-                home-manager.nixosModules.home-manager
-                nixos-hardware.nixosModules.framework-16-7040-amd
                 {
                     nixpkgs.overlays = [
                         nix-cachyos-kernel.overlays.pinned

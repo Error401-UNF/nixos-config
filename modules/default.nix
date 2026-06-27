@@ -6,7 +6,7 @@
           ./background.nix
           ./font.nix
           ./hardware.nix
-#          ./steam.nix
+          ./samba.nix
           ./boot.nix
           ./class_things.nix
           ./noctalia.nix
