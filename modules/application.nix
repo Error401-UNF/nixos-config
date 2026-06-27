@@ -11,7 +11,7 @@
 
     environment.systemPackages = with pkgs; [
         # Programing
-        steam
+        #steam
 
         # Development and notes
         kdePackages.kate

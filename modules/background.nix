@@ -63,7 +63,7 @@
         mangohud
 
         # Persona modding
-        vkd3d-proton
+        #vkd3d-proton
 
         # acer hub nonsense
         fwupd

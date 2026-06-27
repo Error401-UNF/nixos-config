@@ -5,14 +5,14 @@
       graphics = {
         enable = true;
         enable32Bit = true;
-        extraPackages = [pkgs.vkd3d];
+#        extraPackages = [pkgs.vkd3d];
       };
 
-      amdgpu = {
-        overdrive.enable = true;
-        initrd.enable = true;
-        opencl.enable = true;
-      };
+ #     amdgpu = {
+ #       overdrive.enable = true;
+ #       initrd.enable = true;
+ #       opencl.enable = true;
+ #     };
 
 
       # Peripherals & Firmware
@@ -28,7 +28,7 @@
     # Display server and drivers
     services.xserver = {
       enable = true;
-      videoDrivers = ["amdgpu" "modesetting"];
+      videoDrivers = ["modesetting"];
       xkb = { # Keymap for X11
         layout = "us";
         variant = "";
@@ -77,16 +77,6 @@
     # Automatic device mouting
     services.devmon.enable = true; # Automatic device mounting
 
-    fileSystems."/run/media/aaronb/Game-dir" = {
-      device = "UUID=dd6c0037-7053-4d80-8ba2-7b6e4fc08f1e";
-      fsType = "ext4";
-      options = [
-        "defaults"
-        "nofail"
-        "exec"
-      ];
-    };
-
 
     # Environment Variables
 
@@ -94,10 +84,10 @@
         # Sets the default Vulkan ICD to AMDVLK.
         # uncomment for clare if its not fixed
         # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
-        MOZ_ENABLE_WAYLAND = "1";
-        LIBVA_DRIVER_NAME = "radeonsi";
-        NIXOS_OZONE_WL = "1";
-        ELECTRON_OZONE_PLATFORM_HINT = "wayland";
+ #       MOZ_ENABLE_WAYLAND = "1";
+#        LIBVA_DRIVER_NAME = "radeonsi";
+  #      NIXOS_OZONE_WL = "1";
+   #     ELECTRON_OZONE_PLATFORM_HINT = "wayland";
         #XCURSOR_PATH = lib.mkForce "$HOME/.icons";
     };
 
