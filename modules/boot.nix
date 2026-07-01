@@ -27,7 +27,9 @@
 
     # Kernel stuff
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
-    boot.kernelParams = [ "pcie_aspm=off" "resume_offset=14444544" "iommu=pt"];
+
+    # swap
+    #boot.kernelParams = [  "pcie_aspm=off" "resume_offset=14444544" "iommu=pt"];
 
 #    swapDevices = [ {
 #        device = "/var/lib/swapfile";

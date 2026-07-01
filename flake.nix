@@ -34,7 +34,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
     in
     {
-        nixosConfigurations.laptop = lib.nixosSystem {
+        nixosConfigurations.server = lib.nixosSystem {
             inherit system;
             modules = [
                 ./configuration.nix

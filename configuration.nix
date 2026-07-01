@@ -3,7 +3,7 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 # to rebuild use
-# sudo nixos-rebuild switch --flake /home/aaronb/nixos-config#laptop
+# sudo nixos-rebuild switch --flake /home/aaronb/nixos-config#server
 # collect garbage
 # sudo nix-collect-garbage -d
 
