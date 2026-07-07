@@ -2,7 +2,6 @@
 {
   services.samba = {
     enable = true;
-    securityType = "user";
     openFirewall = true; # Automatically configures firewall ports for Samba
 
     # Define your shared folders here
@@ -20,16 +19,27 @@
         "path" = "/home/aaronb/nas-share"; # Change this to the path you want to share
         "browseable" = "yes";
         "read only" = "no";
-        "guest ok" = "no"; # Set to "yes" if you want anyone on the Wi-Fi to access it without a password
+        "guest ok" = "no";
         "create mask" = "0644";
         "directory mask" = "0755";
         };
     };
-    };
+  };
 
-    # Enable WS-Discovery to make the NAS show up automatically in file managers (like Windows Explorer or Finder)
-    services.samba-wsdd = {
+  #Enable WS-Discovery
+  services.samba-wsdd = {
     enable = true;
     openFirewall = true;
+  };
+  # Enable Avahi daemon for mDNS/DNS-SD network discovery
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true; # Allows resolving local hostnames like 'nixos-server.local'
+    openFirewall = true;
+    publish = {
+      enable = true;
+      addresses = true;
+      workstation = true; # Broadcasts the machine itself to the network hook
     };
+  };
 }

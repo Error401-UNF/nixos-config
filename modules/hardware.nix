@@ -2,12 +2,6 @@
 {
     # Hardware and drivers
     hardware = {
-      graphics = {
-        enable = true;
-        enable32Bit = true;
-      };
-
-
       # Peripherals & Firmware
       bluetooth = {
         enable = true;
@@ -20,7 +14,6 @@
     # Display server and drivers
     services.xserver = {
       enable = true;
-      videoDrivers = ["modesetting"];
       xkb = { # Keymap for X11
         layout = "us";
         variant = "";

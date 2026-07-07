@@ -11,5 +11,6 @@
           ./class_things.nix
           ./noctalia.nix
           ./nvidia.nix
+          ./vnc.nix
      ];
 }

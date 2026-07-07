@@ -31,9 +31,6 @@
         # File Manager
         thunar
 
-        # Display Detection and Control
-        lact # AMDGPU Controller
-
         # Media loader
         image-roll
         cine
@@ -63,12 +60,5 @@
 
         # torrents :3
         qbittorrent
-
-        # video recording and editing
-        #obs-studio
-        #kdePackages.kdenlive
-
-        # vnc viewer
-        tigervnc
     ];
 }
