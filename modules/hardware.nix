@@ -62,21 +62,35 @@
     environment.systemPackages = with pkgs; [
         upower # power management
         samba # network share
+        fw-fanctrl
     ];
     services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
 
 
     # Fan control
-    services.fw-fanctrl = {
+    hardware.fw-fanctrl = {
       enable = true;
-      # You can choose a default strategy like "lazy", "medium", "aggressive"
       config = {
-        default_strategy = "aggressive";
+        defaultStrategy = "aggressive";
         strategies = {
           "aggressive" = {
-            # Define fan speed percentages based on CPU temperature steps
-            fan_speed = [ 0 15 30 50 75 100 100 ];
-            temp_matrix = [ 0 45 55 65 75 85 90 ];
+            fanSpeedUpdateFrequency = 5; # Optional: intervals in seconds to check temps
+            movingAverageInterval = 30;  # Optional: smoothes out fan revving spikes
+
+            # Define the step pairs explicitly
+            speedCurve = [
+              { temp = 0;  speed = 0; }
+              { temp = 45; speed = 10; }
+              { temp = 20; speed = 20; }
+              { temp = 55; speed = 30; }
+              { temp = 60; speed = 40; }
+              { temp = 65; speed = 50; }
+              { temp = 70; speed = 60; }
+              { temp = 75; speed = 70; }
+              { temp = 80; speed = 80; }
+              { temp = 85; speed = 90; }
+              { temp = 90; speed = 100; }
+            ];
           };
         };
       };
