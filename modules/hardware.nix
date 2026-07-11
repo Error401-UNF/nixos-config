@@ -42,15 +42,46 @@
         wayland.enable = true; # Enable SDDM to run on Wayland
     };
 
+    # network discovery
+    services.gvfs = {
+      enable = true;
+      package = pkgs.lib.mkForce pkgs.gnome.gvfs;
+    };
+
+    services.avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+
 
 
     # Power management and cpu
     powerManagement.enable = true;
     services.upower.enable = true;
     environment.systemPackages = with pkgs; [
-        upower # Package for power management (used by UPower service)
+        upower # power management
+        samba # network share
     ];
     services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
+
+
+    # Fan control
+    services.fw-fanctrl = {
+      enable = true;
+      # You can choose a default strategy like "lazy", "medium", "aggressive"
+      config = {
+        default_strategy = "aggressive";
+        strategies = {
+          "aggressive" = {
+            # Define fan speed percentages based on CPU temperature steps
+            fan_speed = [ 0 15 30 50 75 100 100 ];
+            temp_matrix = [ 0 45 55 65 75 85 90 ];
+          };
+        };
+      };
+    };
+    boot.kernelModules = [ "cros_ec" "cros_ec_lpcs" ];
 
 
     # Security and Authentication

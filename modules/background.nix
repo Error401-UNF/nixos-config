@@ -5,7 +5,20 @@
     programs.thunar.plugins = with pkgs; [
         thunar-archive-plugin
         thunar-volman
+        thunar-shares-plugin
     ];
+
+    # grabing samba files
+    services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
+    };
+    services.gvfs = {
+        enable = true;
+        package = pkgs.gnome.gvfs;
+    };
+
 
     # disk mangment progrems
     services.udisks2.enable = true;
@@ -52,6 +65,8 @@
         thunar-archive-plugin
         file-roller
         unzip
+        cifs-utils
+        samba
 
         # Git
         git

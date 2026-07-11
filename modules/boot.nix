@@ -20,19 +20,20 @@
     networking.firewall.enable = true;
 
 
-    boot.extraModprobeConfig = ''
-    # Disable power management for the MediaTek chip to prevent 'zombie' state
-    options mt7921e disable_aspm=1
-    '';
+#     boot.extraModprobeConfig = ''
+#     # Disable power management for the MediaTek chip to prevent 'zombie' state
+#     options mt7921e disable_aspm=1
+#     '';
 
     # Optional: Ensure the kernel doesn't try to use generic power saving on the PCI bus for this card
-    boot.kernelParams = [ "pcie_aspm=off" "resume_offset=14444544" "iommu=pt"];
-
-    swapDevices = [ {
-        device = "/var/lib/swapfile";
-        size = 64 * 1024; # 64gb of swap
-    }];
-    boot.resumeDevice = "/dev/disk/by-uuid/d25a756e-3cb8-4da3-b14a-9a94e2e1a6cb";
+#     boot.kernelParams = [ "pcie_aspm=off" "resume_offset=29468672" "iommu=pt"];
+#
+#     swapDevices = [ {
+#         device = "/var/lib/swapfile";
+#         size = 32 * 1024; # 32gb of swap
+#         randomEncryption.enable = true;
+#     }];
+#     boot.resumeDevice = "/dev/disk/by-uuid/fb5b4c50-99b1-4dc0-acf3-23e611c5f4e2";
 
     networking.hostName = "nixos";
     # Allow unfree packages
