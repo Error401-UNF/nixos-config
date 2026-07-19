@@ -21,7 +21,7 @@
         };
 
         ani-cli-src = {
-            url = "github:pystardust/ani-cli/coolans_patches";
+            url = "github:pystardust/ani-cli";
             flake = false;
         };
         mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.2";
