@@ -85,11 +85,11 @@
               { temp = 55; speed = 30; }
               { temp = 60; speed = 40; }
               { temp = 65; speed = 50; }
-              { temp = 70; speed = 60; }
-              { temp = 75; speed = 70; }
-              { temp = 80; speed = 80; }
-              { temp = 85; speed = 90; }
-              { temp = 90; speed = 100; }
+              { temp = 80; speed = 60; }
+              { temp = 90; speed = 70; }
+              { temp = 95; speed = 80; }
+              { temp = 100; speed = 90; }
+              { temp = 110; speed = 100; }
             ];
           };
         };
