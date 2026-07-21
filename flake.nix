@@ -44,9 +44,10 @@
                     nixpkgs.overlays = [
                         nix-cachyos-kernel.overlays.pinned
                         (final: prev: {
-                            ani-cli = prev.ani-cli.overrideAttrs (oldAttrs: {
-                                src = ani-cli-src;
-                                runtimeInputs = oldAttrs.inputs ++ [ final.botan3 ];
+                            ani-cli = prev.ani-cli.overrideAttrs (old: {
+                                src = inputs.ani-cli-src;
+                                version = "fix";
+                                runtimeInputs = old.runtimeInputs ++ [ final.botan3 ];
                             });
                         })
                     ];
