@@ -46,7 +46,7 @@
                         (final: prev: {
                             ani-cli = prev.ani-cli.overrideAttrs (oldAttrs: {
                                 src = ani-cli-src;
-                                version = "master";
+                                runtimeInputs = oldAttrs.inputs ++ [ final.botan3 ];
                             });
                         })
                     ];
