@@ -19,12 +19,14 @@
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/DEE7-C0C5";
+    { device = "/dev/disk/by-uuid/5FD3-E21F";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  swapDevices = [ ];
+  swapDevices =
+    [ { device = "/dev/disk/by-uuid/494c6df3-31a2-447c-ad5f-303c8f14ef6a"; }
+    ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
