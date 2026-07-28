@@ -1,0 +1,74 @@
+{ pkgs, ... }:
+
+{
+    # all programs with gui's
+    xdg.mime.defaultApplications = {
+      "text/html" = "waterfox.desktop";
+      "x-scheme-handler/http" = "waterfox.desktop";
+      "x-scheme-handler/https" = "waterfox.desktop";
+    };
+
+
+    environment.systemPackages = with pkgs; [
+        # Programing
+        steam
+
+        # Development and notes
+        kdePackages.kate
+        obsidian
+
+        # iso writer
+        gnome-disk-utility
+
+        # Audio and bluetooth
+        blueman
+        pavucontrol
+
+        # Terminal
+        kitty
+        zsh
+
+        # File Manager
+        thunar
+
+        # Display Detection and Control
+        lact # AMDGPU Controller
+
+        # Media loader
+        image-roll
+        cine
+        zathura
+        audacious
+
+        # System monitor
+        btop
+
+        # Browsers
+        tor-browser
+
+        # Music
+        spotify
+
+        # Discord
+        vesktop
+
+        #Drive visuilization
+        qdirstat
+
+        #logitech control
+        solaar
+
+        # launchers
+        prismlauncher
+
+        # torrents :3
+        qbittorrent
+
+        # video recording and editing
+        #obs-studio
+        #kdePackages.kdenlive
+
+        # vnc viewer
+        tigervnc
+    ];
+}

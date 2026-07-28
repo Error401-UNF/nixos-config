@@ -25,9 +25,10 @@
             url = "github:Novattz/creamlinux-installer";
             flake = false;
         };
+        dog-game.url = "path:./modules/dog_game.nix";
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware, dog-game, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -54,6 +55,7 @@
                 }
             ];
             specialArgs = {
+                inherit dog-game;
                 inherit inputs;
                 unstable = import nixunstable {
                     system = "x86_64-linux";
