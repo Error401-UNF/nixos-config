@@ -15,7 +15,6 @@
   graphite2,
   harfbuzzFull,
   icu,
-  lib11,
   libdecor,
   libjpeg,
   libpulseaudio,
@@ -42,6 +41,7 @@
   libGL,
   vulkan-loader,
 }:
+
 
 stdenvNoCC.mkDerivation rec {
   pname = "dog-game-2017";
@@ -74,7 +74,6 @@ stdenvNoCC.mkDerivation rec {
     graphite2
     harfbuzzFull
     icu
-    lib11
     libdecor
     libjpeg
     libpulseaudio
@@ -119,5 +118,6 @@ stdenvNoCC.mkDerivation rec {
     homepage = "https://suddenvacuum.itch.io/dog-game-2017";
     mainProgram = "dog-game-2017";
     platforms = [ "x86_64-linux" ];
+    license = licenses.mit;
   };
 }

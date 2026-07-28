@@ -1,24 +1,22 @@
 {
-  description = "Dog Game 2017 Nix Flake";
+  description = "Dog Game 2017";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # Or nixos-24.11 / nixos-26.05
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
   outputs = { self, nixpkgs, ... }:
     let
-      # Supported system architectures
       systems = [ "x86_64-linux" ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
     in
     {
-      # Standard package output
+      # Standard packages output (if invoked directly via nix build)
       packages = forAllSystems (system: {
-        default = self.packages.${system}.dog-game-2017;
-        dog-game-2017 = nixpkgs.legacyPackages.${system}.callPackage ./package.nix { };
+        default = nixpkgs.legacyPackages.${system}.callPackage ./package.nix { };
       });
 
-      # Overlay so you can easily pull `pkgs.dog-game-2017` into NixOS
+      # Export the overlay so downstream NixOS evaluates it using system pkgs
       overlays.default = final: prev: {
         dog-game-2017 = final.callPackage ./package.nix { };
       };
