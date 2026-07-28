@@ -25,7 +25,7 @@
             url = "github:Novattz/creamlinux-installer";
             flake = false;
         };
-        dog-game.url = "path:./modules/dog_game.nix";
+        dog-game.url = "path:./dog_game";
     };
 
     outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware, dog-game, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
