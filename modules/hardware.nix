@@ -108,7 +108,6 @@
 
 
     # Printing
-    /*
     services.printing.enable = true;
     services.printing.drivers = [ pkgs.canon-cups-ufr2 pkgs.gutenprint ];
     services.avahi = { # For network printing discovery (mDNS/Bonjour)
@@ -116,7 +115,6 @@
         nssmdns4 = true;
         openFirewall = true;
     };
-    */
 
 
     # Automatic device mouting
