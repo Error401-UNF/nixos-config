@@ -7,7 +7,7 @@
 # collect garbage
 # sudo nix-collect-garbage -d
 
-{inputs, pkgs, lib, dog-game, ...}:
+{inputs, pkgs, lib, ...}:
 
 {
     imports =
@@ -34,14 +34,12 @@
     };
 
 
-
     environment.pathsToLink = [
       "/share/hypr"
     ];
     environment.systemPackages = [
       inputs.mass-combat-app.packages.${pkgs.system}.default
       (import inputs.creamlinux-installer { inherit pkgs; })
-      dog-game.packages.${pkgs.system}.default
     ];
     # hyperland
     programs.hyprland = {

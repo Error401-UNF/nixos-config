@@ -68,6 +68,9 @@
         #obs-studio
         #kdePackages.kdenlive
 
+        # archipelago
+        archipelago
+
         # vnc viewer
         tigervnc
     ];

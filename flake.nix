@@ -55,7 +55,7 @@
                 }
             ];
             specialArgs = {
-                inherit dog-game;
+                #inherit dog-game;
                 inherit inputs;
                 unstable = import nixunstable {
                     system = "x86_64-linux";
