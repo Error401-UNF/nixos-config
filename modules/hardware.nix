@@ -62,39 +62,10 @@
     environment.systemPackages = with pkgs; [
         upower # power management
         samba # network share
-        fw-fanctrl
     ];
     services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
 
 
-    # Fan control
-    hardware.fw-fanctrl = {
-      enable = true;
-      config = {
-        defaultStrategy = "aggressive";
-        strategies = {
-          "aggressive" = {
-            fanSpeedUpdateFrequency = 5; # Optional: intervals in seconds to check temps
-            movingAverageInterval = 30;  # Optional: smoothes out fan revving spikes
-
-            # Define the step pairs explicitly
-            speedCurve = [
-              { temp = 0;  speed = 0; }
-              { temp = 45; speed = 10; }
-              { temp = 20; speed = 20; }
-              { temp = 55; speed = 30; }
-              { temp = 60; speed = 40; }
-              { temp = 65; speed = 50; }
-              { temp = 80; speed = 60; }
-              { temp = 90; speed = 70; }
-              { temp = 95; speed = 80; }
-              { temp = 100; speed = 90; }
-              { temp = 110; speed = 100; }
-            ];
-          };
-        };
-      };
-    };
     boot.kernelModules = [ "cros_ec" "cros_ec_lpcs" ];
 
 
