@@ -70,7 +70,6 @@
 
         # archipelago
         archipelago
-        peacock
 
         # vnc viewer
         tigervnc
