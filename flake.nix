@@ -5,7 +5,7 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-        hyprland.url = "github:hyprwm/Hyprland/v0.56.0";
+        hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia = {
             url = "github:noctalia-dev/noctalia/legacy-v4";
@@ -17,7 +17,7 @@
         };
 
         ani-cli-src = {
-            url = "github:pystardust/ani-cli/fix";
+            url = "github:pystardust/ani-cli";
             flake = false;
         };
         mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.2";
@@ -25,10 +25,9 @@
             url = "github:Novattz/creamlinux-installer";
             flake = false;
         };
-        dog-game.url = "path:./dog_game";
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware, dog-game, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware,  hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -55,7 +54,6 @@
                 }
             ];
             specialArgs = {
-                #inherit dog-game;
                 inherit inputs;
                 unstable = import nixunstable {
                     system = "x86_64-linux";
