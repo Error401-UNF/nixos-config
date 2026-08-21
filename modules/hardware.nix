@@ -111,7 +111,8 @@
     };
 
     # Localization (Time & Language)
-    services.automatic-timezoned.enable = true; # Automatic timezone setting
+    time.timeZone = "America/New_York";
+#     services.automatic-timezoned.enable = true; # Automatic timezone setting
     services.geoclue2.enable = true;
     services.geoclue2.enableModemGPS = true;
     services.geoclue2.enableWifi = true;

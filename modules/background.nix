@@ -89,5 +89,8 @@
 
         # anime
         ani-cli
+
+        # brightness
+        ddcutil
     ];
 }
