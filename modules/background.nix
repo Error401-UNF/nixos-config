@@ -35,6 +35,7 @@
         nil
         udisks
         zip
+        killall
         openssl
 
         # Hyprland
