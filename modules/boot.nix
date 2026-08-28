@@ -12,17 +12,20 @@
             cursor = {
                 theme = "cafe32";
                 size = 32;
-                path = "${./icons}";
+                path = "${../icons}";
             };
             session = {
                 default = "hyprland";
             };
+            appearance = {
+                scheme = "Noctalia";
+            };
             appearance.wallpaper = {
-                path = "${./Wallpapers/AchronWallpaper1.png}";
-                fill_mode = "fit";
+                path = "${../Wallpapers/wallpaper.png}";
+                fill_mode = "fill";
             };
             auth = {
-                allow_empty_password = false;
+                allow_empty_password = true;
             };
         };
     };
