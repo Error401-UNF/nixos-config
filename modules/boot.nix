@@ -18,10 +18,10 @@
                 default = "hyprland";
             };
             appearance = {
-                scheme = "Noctalia";
+                scheme = "Synced";
             };
             appearance.wallpaper = {
-                path = "$/var/lib/noctalia-greeter/wallpaper.png";
+                path = "/var/lib/noctalia-greeter/wallpaper.png";
                 fill_mode = "fill";
             };
             auth = {
