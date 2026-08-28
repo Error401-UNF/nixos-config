@@ -35,13 +35,6 @@
       };
     };
 
-
-    # Display manager and wayland
-    services.displayManager.sddm = {
-        enable = true;
-        wayland.enable = true; # Enable SDDM to run on Wayland
-    };
-
     # network discovery
     services.gvfs = {
       enable = true;

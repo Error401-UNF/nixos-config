@@ -60,6 +60,9 @@
         dotacat
         fish
         fastfetch
+        glib
+        glibc
+        nix-index
 
         # File Manager
         thunar-volman

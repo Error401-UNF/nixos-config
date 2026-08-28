@@ -18,6 +18,7 @@
         # Development and notes
         kdePackages.kate
         obsidian
+        drawy
 
         # iso writer
         gnome-disk-utility
@@ -41,6 +42,7 @@
         cine
         zathura
         audacious
+        pdf4qt
 
         # System monitor
         btop
@@ -67,7 +69,7 @@
         qbittorrent
 
         # video recording and editing
-        #obs-studio
+        obs-studio
         kdePackages.kdenlive
 
         # archipelago

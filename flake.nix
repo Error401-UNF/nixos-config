@@ -8,7 +8,7 @@
         hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia = {
-            url = "github:noctalia-dev/noctalia/v5.0.0-beta.9";
+            url = "github:noctalia-dev/noctalia/v5.0.0-beta.10";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         arrpc-src = {
@@ -24,6 +24,10 @@
         creamlinux-installer = {
             url = "github:Novattz/creamlinux-installer";
             flake = false;
+        };
+        noctalia-greeter = {
+            url = "github:noctalia-dev/noctalia-greeter";
+            inputs.nixpkgs.follows = "nixpkgs";
         };
     };
 
