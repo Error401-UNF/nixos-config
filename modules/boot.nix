@@ -21,7 +21,7 @@
                 scheme = "Noctalia";
             };
             appearance.wallpaper = {
-                path = "${../Wallpapers/wallpaper.png}";
+                path = "$/var/lib/noctalia-greeter/wallpaper.png";
                 fill_mode = "fill";
             };
             auth = {
