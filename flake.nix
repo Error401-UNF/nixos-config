@@ -7,10 +7,8 @@
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
         hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        noctalia = {
-            url = "github:noctalia-dev/noctalia/v5.0.0-beta.10";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
+        noctalia.url = "github:noctalia-dev/noctalia/v5.0.0-beta.10";
+        noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         arrpc-src = {
             url = "github:OpenAsar/arrpc/3.7.0";
             flake = false;
@@ -24,10 +22,6 @@
         creamlinux-installer = {
             url = "github:Novattz/creamlinux-installer";
             flake = false;
-        };
-        noctalia-greeter = {
-            url = "github:noctalia-dev/noctalia-greeter";
-            inputs.nixpkgs.follows = "nixpkgs";
         };
     };
 
