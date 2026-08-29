@@ -10,5 +10,6 @@
           ./boot.nix
           ./class_things.nix
           ./noctalia.nix
+          ./ssh.nix
      ];
 }

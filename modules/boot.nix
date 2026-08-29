@@ -53,7 +53,7 @@
     networking.networkmanager.package = unstable.networkmanager;
     networking.firewall.enable = true;
 
-    networking.hostName = "nixos";
+    networking.hostName = "aarons-nixos";
     # Allow unfree packages
     nixpkgs.config = {
         allowUnfree = true;

@@ -71,12 +71,13 @@
         unzip
         cifs-utils
         samba
+        warpinator
 
         # Git
         git
 
         # Display Detection and Control
-        xrandr
+        wl-mirror
 
         # Proton compatability
         mangohud
