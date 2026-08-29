@@ -63,14 +63,11 @@
 
 
     # Security and Authentication
-    services.fprintd.enable = true; # Fingerprint reader daemon
-    security.pam.services.login.fprintAuth = true;
-    security.pam.services.sudo.fprintAuth = true;
-    security.polkit.enable = true; # Policy kit for administrative tasks
-    systemd.services.fprintd = {
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig.Type = "simple";
-    };
+    services.fprintd.enable = true;
+    security.polkit.enable = true;
+    # turn fngerprint to non blocking for login and greetd
+    security.pam.services.login.fprintAuth = false;
+    security.pam.services.greetd.fprintAuth = false;
 
     # Printing
     services.printing.enable = true;
