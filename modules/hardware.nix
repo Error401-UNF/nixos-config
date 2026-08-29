@@ -64,12 +64,13 @@
 
     # Security and Authentication
     services.fprintd.enable = true; # Fingerprint reader daemon
+    security.pam.services.login.fprintAuth = true;
+    security.pam.services.sudo.fprintAuth = true;
+    security.polkit.enable = true; # Policy kit for administrative tasks
     systemd.services.fprintd = {
         wantedBy = [ "multi-user.target" ];
         serviceConfig.Type = "simple";
     };
-    security.polkit.enable = true; # Policy kit for administrative tasks
-
 
     # Printing
     services.printing.enable = true;
