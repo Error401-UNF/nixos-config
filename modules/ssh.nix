@@ -22,9 +22,4 @@ services.openssh = {
   };
 };
 
-# Authorized Keys
-users.users."andiurne".openssh.authorizedKeys.keys = [
-  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKRhzO9whO5WPE/lLaUtrvBwwgnCE3WHExJdNZrYI4Cu andiurne@enchantedObelisk
-"
-];
 }

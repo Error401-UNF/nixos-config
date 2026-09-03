@@ -67,6 +67,7 @@
 
         # torrents :3
         qbittorrent
+        ryubing
 
         # video recording and editing
         obs-studio

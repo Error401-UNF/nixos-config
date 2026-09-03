@@ -35,6 +35,15 @@
       };
     };
 
+    # controler
+    hardware.uinput.enable = true;
+services.udev.packages = with pkgs; [
+  game-devices-udev-rules
+];
+
+
+
+
     # network discovery
     services.gvfs = {
       enable = true;
@@ -67,7 +76,7 @@
     security.polkit.enable = true;
     # turn fngerprint to non blocking for login and greetd
     security.pam.services.login.fprintAuth = false;
-    security.pam.services.greetd.fprintAuth = false;
+    security.pam.services.greetd.fprintAuth = true;
 
     # Printing
     services.printing.enable = true;
