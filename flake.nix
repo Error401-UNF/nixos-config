@@ -5,7 +5,7 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-        hyprland.url = "github:hyprwm/Hyprland/v0.53.1";
+        hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia.url = "github:noctalia-dev/noctalia/v5.0.0-beta.10";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
