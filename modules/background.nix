@@ -71,7 +71,6 @@
         unzip
         cifs-utils
         samba
-        warpinator
 
         # Git
         git
