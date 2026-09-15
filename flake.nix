@@ -8,6 +8,7 @@
         hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia.url = "github:noctalia-dev/noctalia/v5.0.0-beta.10";
+        anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         arrpc-src = {
             url = "github:OpenAsar/arrpc/3.7.0";
@@ -18,14 +19,14 @@
             url = "github:pystardust/ani-cli";
             flake = false;
         };
-        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.4";
+        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.5";
         creamlinux-installer = {
             url = "github:Novattz/creamlinux-installer";
             flake = false;
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware,  hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware,  hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, anime-games-launcher, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -37,6 +38,7 @@
             modules = [
                 ./configuration.nix
                 ./modules
+                anime-games-launcher.nixosModules.anime-games-launcher
                 nixos-hardware.nixosModules.framework-16-7040-amd
                 {
                     nixpkgs.overlays = [
@@ -47,6 +49,11 @@
                                 version = "fix";
                                 runtimeInputs = old.runtimeInputs ++ [ final.botan3 ];
                             });
+                        })
+                        (final: prev: {
+                            anime-games-launcher = prev.writeShellScriptBin "anime-games-launcher" ''
+                            exec ${prev.steam-run}/bin/steam-run ${inputs.anime-games-launcher.packages.${prev.stdenv.hostPlatform.system}.anime-games-launcher}/bin/anime-games-launcher "$@"
+                            '';
                         })
                     ];
                 }

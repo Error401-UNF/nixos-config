@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 
 {
     # all programs with gui's
@@ -9,7 +9,10 @@
       "inode/directory" = "thunar.desktop";
       "x-scheme-handler/file" = "thunar.desktop";
     };
-
+    programs.anime-games-launcher.enable = true;
+    environment.shellAliases = {
+      anime-games-launcher = "WINEDLLOVERRIDES=\"d3d11,dxgi=n,b\" steam-run ${config.programs.anime-games-launcher.package}/bin/anime-games-launcher";
+    };
 
     environment.systemPackages = with pkgs; [
         # Programing

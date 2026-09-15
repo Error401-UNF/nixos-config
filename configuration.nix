@@ -30,7 +30,7 @@
     users.users.aaronb = {
       isNormalUser = true;
       description = "Aaron Brey";
-      extraGroups = [ "networkmanager" "wheel" "vboxusers" "audio" "input"];
+      extraGroups = [ "networkmanager" "wheel" "audio" "input"];
     };
 
 

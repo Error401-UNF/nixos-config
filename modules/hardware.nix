@@ -14,7 +14,6 @@
         opencl.enable = true;
       };
 
-
       # Peripherals & Firmware
       bluetooth = {
         enable = true;
@@ -37,14 +36,13 @@
 
     # controler
     hardware.uinput.enable = true;
-services.udev.packages = with pkgs; [
-  game-devices-udev-rules
-];
+    services.udev.packages = with pkgs; [
+      game-devices-udev-rules
+    ];
 
 
+    # network
 
-
-    # network discovery
     services.gvfs = {
       enable = true;
       package = pkgs.lib.mkForce pkgs.gnome.gvfs;
