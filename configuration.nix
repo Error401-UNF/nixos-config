@@ -40,10 +40,6 @@
     environment.pathsToLink = [
       "/share/hypr"
     ];
-    environment.systemPackages = [
-      inputs.mass-combat-app.packages.${pkgs.system}.default
-      (import inputs.creamlinux-installer { inherit pkgs; })
-    ];
     # hyperland
     programs.hyprland = {
       enable = true;

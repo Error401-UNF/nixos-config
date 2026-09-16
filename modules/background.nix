@@ -56,23 +56,10 @@
         # Git
         git
 
-        # Display Detection and Control
-        xrandr
-
         # Proton compatability
         mangohud
 
-        # Persona modding
-        #vkd3d-proton
-
-        # acer hub nonsense
-        fwupd
-        wlr-randr
-
         # vpn
         wireguard-tools
-
-        # anime
-        ani-cli
     ];
 }

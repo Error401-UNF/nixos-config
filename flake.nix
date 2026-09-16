@@ -3,31 +3,17 @@
 
     inputs = {
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-        nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+        unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-        hyprland.url = "github:hyprwm/Hyprland/v0.55.4";
+        hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia = {
-            url = "github:noctalia-dev/noctalia/legacy-v4";
+            url = "github:noctalia-dev/noctalia/v5.1.0";
             inputs.nixpkgs.follows = "nixpkgs";
-        };
-        arrpc-src = {
-            url = "github:OpenAsar/arrpc/3.7.0";
-            flake = false;
-        };
-
-        ani-cli-src = {
-            url = "github:pystardust/ani-cli/coolans_patches";
-            flake = false;
-        };
-        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.2";
-        creamlinux-installer = {
-            url = "github:Novattz/creamlinux-installer";
-            flake = false;
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware, hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, ... }@inputs:
+    outputs = { self, nixpkgs, unstable, nixos-hardware, hyprland, noctalia, nix-cachyos-kernel, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -42,38 +28,11 @@
                 {
                     nixpkgs.overlays = [
                         nix-cachyos-kernel.overlays.pinned
-                        (final: prev: {
-                            ani-cli = prev.ani-cli.overrideAttrs (oldAttrs: {
-                                src = ani-cli-src;
-                                version = "master";
-                            });
-                        })
                     ];
                 }
             ];
             specialArgs = {
                 inherit inputs;
-                unstable = import nixunstable {
-                    system = "x86_64-linux";
-                    config.allowUnfree = true;
-                    overlays = [
-                    (final: prev: {
-                        arrpc = (prev.arrpc.overrideAttrs (oldAttrs: rec {
-                        version = "3.7.0";
-                        src = arrpc-src;
-                        npmDepsHash = "sha256-GNXQLOTuu+7QWjx1Y+eaAon70jj7XC3p5a7z7qJOB+Q=";
-                        npmDeps = oldAttrs.npmDeps.overrideAttrs (oldNpmAttrs: {
-                            name = "arrpc-3.7.0-npm-deps";
-                            inherit src;
-                            hash = npmDepsHash;
-                        });
-                       postPatch = (oldAttrs.postPatch or "") + ''
-                        sed -i 's/^\[/\[{"aliases": [], "executables": [{"is_launcher": false, "name": "Silksong", "os": "linux"}], "id": "1030300", "name": "Hollow Knight Silksong"},/' src/process/detectable.json
-                        '';
-                        }));
-                    })
-                    ];
-                };
             };
         };
     };

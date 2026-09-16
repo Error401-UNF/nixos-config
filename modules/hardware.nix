@@ -24,13 +24,13 @@
     # Display manager and wayland
     services.displayManager.sddm = {
         enable = true;
-        wayland.enable = true; # Enable SDDM to run on Wayland
-        autoLogin = {
-          enable = true;
-          user = "aaronb";
-        };
+        wayland.enable = true;
     };
 
+    services.displayManager.autoLogin = {
+      enable = true;
+      user = "aaronb";
+    };
 
     # Power management and cpu
     powerManagement.enable = true;

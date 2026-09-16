@@ -15,7 +15,7 @@
 
     # networking
     networking.networkmanager.enable = true;
-    networking.networkmanager.package = unstable.networkmanager;
+    networking.networkmanager.package = pkgs.networkmanager;
     networking.firewall.enable = true;
     networking.firewall.allowedTCPPorts = [ 22 ];
 

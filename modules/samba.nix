@@ -11,7 +11,7 @@
         "server string" = "NixOS NAS";
         "netbios name" = "nixos-laptop";
         "security" = "user";
-        "hosts allow" = "192.168.9.0/24 127.0.0.1"; # Limit access to your local subnet
+        "hosts allow" = "10.108.1.0/24 127.0.0.1"; # Limit access to your local subnet
         "guest account" = "nobody";
         "map to guest" = "Bad User";
         };
