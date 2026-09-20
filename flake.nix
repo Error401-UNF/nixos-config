@@ -7,7 +7,7 @@
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
         hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        noctalia.url = "github:noctalia-dev/noctalia/v5.0.0-beta.10";
+        noctalia.url = "github:noctalia-dev/noctalia/v5.1.0";
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         arrpc-src = {
@@ -19,7 +19,7 @@
             url = "github:pystardust/ani-cli";
             flake = false;
         };
-        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.5";
+        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.6";
         creamlinux-installer = {
             url = "github:Novattz/creamlinux-installer";
             flake = false;
