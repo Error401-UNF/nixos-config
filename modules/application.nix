@@ -10,9 +10,6 @@
 
 
     environment.systemPackages = with pkgs; [
-        # Programing
-        #steam
-
         # Development and notes
         kdePackages.kate
         obsidian
@@ -40,9 +37,6 @@
         # System monitor
         btop
 
-        # Browsers
-        tor-browser
-
         # Music
         spotify
 
@@ -52,13 +46,7 @@
         #Drive visuilization
         qdirstat
 
-        #logitech control
-        solaar
-
         # launchers
         prismlauncher
-
-        # torrents :3
-        qbittorrent
     ];
 }

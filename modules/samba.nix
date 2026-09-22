@@ -31,6 +31,7 @@
     enable = true;
     openFirewall = true;
   };
+
   # Enable Avahi daemon for mDNS/DNS-SD network discovery
   services.avahi = {
     enable = true;

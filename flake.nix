@@ -7,13 +7,11 @@
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
         hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        noctalia = {
-            url = "github:noctalia-dev/noctalia/v5.1.0";
-            inputs.nixpkgs.follows = "nixpkgs";
-        };
+        noctalia.url = "github:noctalia-dev/noctalia/v5.1.0";
+        nix-tmodloader.url = "github:andOrlando/nix-tmodloader";
     };
 
-    outputs = { self, nixpkgs, unstable, nixos-hardware, hyprland, noctalia, nix-cachyos-kernel, ... }@inputs:
+    outputs = { self, nixpkgs, unstable, nixos-hardware, hyprland, noctalia, nix-tmodloader, nix-cachyos-kernel, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -25,6 +23,7 @@
             modules = [
                 ./configuration.nix
                 ./modules
+                nix-tmodloader.nixosModules.default
                 {
                     nixpkgs.overlays = [
                         nix-cachyos-kernel.overlays.pinned
@@ -32,7 +31,7 @@
                 }
             ];
             specialArgs = {
-                inherit inputs;
+                inherit inputs pkgs;
             };
         };
     };

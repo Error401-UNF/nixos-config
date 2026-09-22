@@ -32,11 +32,6 @@
         hyprcursor
         hyprlauncher
 
-        # Idle Inhibitors
-        wljoywake
-        wayland-pipewire-idle-inhibit
-        wlinhibit
-
         # Audio and bluetooth
         pulseaudioFull
         playerctl
@@ -44,7 +39,6 @@
 
         # Terminal
         dotacat
-        fish
         fastfetch
 
         # File Manager
@@ -55,11 +49,5 @@
 
         # Git
         git
-
-        # Proton compatability
-        mangohud
-
-        # vpn
-        wireguard-tools
     ];
 }
