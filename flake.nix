@@ -23,7 +23,7 @@
             modules = [
                 ./configuration.nix
                 ./modules
-                nix-tmodloader.nixosModules.default
+                nix-tmodloader.nixosModules.tmodloader
                 {
                     nixpkgs.overlays = [
                         nix-cachyos-kernel.overlays.pinned
@@ -31,7 +31,7 @@
                 }
             ];
             specialArgs = {
-                inherit inputs pkgs;
+                inherit inputs nix-tmodloader;
             };
         };
     };
