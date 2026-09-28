@@ -58,16 +58,14 @@
         source = pkgs.writeText "01-disable-wifi-on-ethernet" ''
         IFACE=$1
         ACTION=$2
-
-        # Target your Ethernet interface (or match any wired eth/enp interface)
         if [[ "$IFACE" == "enp198s0f3u1u1" || "$IFACE" =~ ^en ]]; then
             case "$ACTION" in
             up)
-                echo "Ethernet connected. Turning off Wi-Fi..."
+                noctalia msg notification-show "Ethernet connected. Turning off Wi-Fi..."
                 ${pkgs.networkmanager}/bin/nmcli radio wifi off
                 ;;
             down|filename)
-                echo "Ethernet disconnected. Turning on Wi-Fi..."
+                noctalia msg notification-show "Ethernet disconnected. Turning on Wi-Fi..."
                 ${pkgs.networkmanager}/bin/nmcli radio wifi on
                 ;;
             esac

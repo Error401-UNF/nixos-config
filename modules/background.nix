@@ -80,9 +80,11 @@
 
         # Proton compatability
         mangohud
+        gamemode
 
         # Persona modding
         vkd3d-proton
+        protontricks
 
         # acer hub nonsense
         fwupd
