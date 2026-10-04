@@ -5,7 +5,7 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-        hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
+        hyprland.url = "github:hyprwm/Hyprland/a3aee8276b0b6126a597f48092c441d12ed08952";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia.url = "github:noctalia-dev/noctalia/v5.2.0";
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
@@ -16,7 +16,7 @@
         };
 
         ani-cli-src = {
-            url = "github:pystardust/ani-cli";
+            url = "github:pystardust/ani-cli/next";
             flake = false;
         };
         mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.6";

@@ -74,6 +74,7 @@
         # video recording and editing
         obs-studio
         kdePackages.kdenlive
+        ryubing
 
         # archipelago
         archipelago

@@ -18,7 +18,7 @@
         enable = true;
         package = pkgs.gnome.gvfs;
     };
-
+    services.tailscale.enable = true;
 
     # disk mangment progrems
     services.udisks2.enable = true;
@@ -35,6 +35,7 @@
         nil
         udisks
         zip
+        direnv
         killall
         openssl
 
@@ -95,6 +96,7 @@
 
         # anime
         ani-cli
+        tailscale
 
         # brightness
         ddcutil
