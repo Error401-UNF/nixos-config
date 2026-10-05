@@ -5,9 +5,13 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+        waterfox = {
+            url = "github:BrowserWorks/waterfox/current";
+            flake = false;
+        };
         hyprland.url = "github:hyprwm/Hyprland/a3aee8276b0b6126a597f48092c441d12ed08952";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        noctalia.url = "github:noctalia-dev/noctalia/v5.2.0";
+        noctalia.url = "github:noctalia-dev/noctalia/v5.2.1";
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         arrpc-src = {
@@ -26,7 +30,7 @@
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware,  hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, anime-games-launcher, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware,  hyprland, noctalia, ani-cli-src, waterfox, nix-cachyos-kernel, arrpc-src, creamlinux-installer, anime-games-launcher, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";

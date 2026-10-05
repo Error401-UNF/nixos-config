@@ -39,6 +39,7 @@
     ];
     environment.systemPackages = [
       inputs.mass-combat-app.packages.${pkgs.system}.default
+      inputs.waterfox.packages.${pkgs.system}.default
       (import inputs.creamlinux-installer { inherit pkgs; })
     ];
     # hyperland
