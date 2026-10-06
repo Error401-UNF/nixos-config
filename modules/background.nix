@@ -20,8 +20,13 @@
     };
     services.tailscale.enable = true;
 
-    # disk mangment progrems
+    # Thunar things
     services.udisks2.enable = true;
+    programs.dconf.enable = true;
+    xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
 
     # allow for non nixed packages/programs
     services.flatpak.enable = true;
@@ -68,6 +73,9 @@
         # File Manager
         thunar-volman
         thunar-archive-plugin
+        tumbler
+        gnome-themes-extra
+        adwaita-icon-theme
         file-roller
         unzip
         cifs-utils
