@@ -47,7 +47,7 @@
                 {
                     nixpkgs.overlays = [
                         nix-cachyos-kernel.overlays.pinned
-                        (final: prev: {
+                        (final: prev:  {
                             ani-cli = prev.ani-cli.overrideAttrs (old: {
                                 src = inputs.ani-cli-src;
                                 version = "fix";

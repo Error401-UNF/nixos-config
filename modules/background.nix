@@ -96,6 +96,7 @@
 
         # anime
         ani-cli
+        jellyfin-ffmpeg
         tailscale
 
         # brightness

@@ -36,6 +36,7 @@
 
         # File Manager
         thunar
+        pcmanfm-qt
 
         # Display Detection and Control
         lact # AMDGPU Controller
