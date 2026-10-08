@@ -2,16 +2,19 @@
 
 {
     # all programs with gui's
-    xdg.mime.defaultApplications = {
-      "text/html" = "waterfox.desktop";
-      "x-scheme-handler/http" = "waterfox.desktop";
-      "x-scheme-handler/https" = "waterfox.desktop";
-      "inode/directory" = "thunar.desktop";
-      "x-scheme-handler/file" = "thunar.desktop";
-    };
     programs.anime-games-launcher.enable = true;
     environment.shellAliases = {
       anime-games-launcher = "WINEDLLOVERRIDES=\"d3d11,dxgi=n,b\" steam-run ${config.programs.anime-games-launcher.package}/bin/anime-games-launcher";
+    };
+
+    xdg.mime.defaultApplications = {
+      "text/html" = "waterfox.desktop";
+      "text/xml" = "waterfox.desktop";
+      "application/xhtml+xml" = "waterfox.desktop";
+      "x-scheme-handler/http" = "waterfox.desktop";
+      "x-scheme-handler/https" = "waterfox.desktop";
+      "x-scheme-handler/about" = "waterfox.desktop";
+      "x-scheme-handler/unknown" = "waterfox.desktop";
     };
 
     environment.systemPackages = with pkgs; [

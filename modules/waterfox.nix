@@ -42,15 +42,23 @@ stdenv.mkDerivation {
   nativeBuildInputs = [ makeWrapper copyDesktopItems ];
   buildInputs = runtimeLibs;
 
-  desktopItems = [
+desktopItems = [
     (makeDesktopItem {
-      name = "waterfox";
+      name = "waterfox"; # Generates waterfox.desktop
       exec = "waterfox %u";
       icon = "waterfox";
       desktopName = "Waterfox";
       genericName = "Web Browser";
       categories = [ "Network" "WebBrowser" ];
-      mimeTypes = [ "text/html" "text/xml" "application/xhtml+xml" "x-scheme-handler/http" "x-scheme-handler/https" ];
+      mimeTypes = [
+        "text/html"
+        "text/xml"
+        "application/xhtml+xml"
+        "application/vnd.mozilla.xul+xml"
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+        "x-scheme-handler/ftp"
+      ];
     })
   ];
 

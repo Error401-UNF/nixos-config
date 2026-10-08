@@ -24,9 +24,14 @@
     services.udisks2.enable = true;
     programs.dconf.enable = true;
     xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-  };
+        enable = true;
+        extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    };
+
+    services.dbus.packages = with pkgs; [
+        xfconf
+        thunar
+    ];
 
     # allow for non nixed packages/programs
     services.flatpak.enable = true;
@@ -80,6 +85,7 @@
         unzip
         cifs-utils
         samba
+        xfconf
 
         # Git
         git
