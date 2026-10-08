@@ -9,7 +9,7 @@
             url = "github:BrowserWorks/waterfox/current";
             flake = false;
         };
-        hyprland.url = "github:hyprwm/Hyprland/a3aee8276b0b6126a597f48092c441d12ed08952";
+        hyprland.url = "github:hyprwm/Hyprland/5a78b5e927345860a27e2893bf894f97ee620c48";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia.url = "github:noctalia-dev/noctalia/v5.2.1";
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
