@@ -8,13 +8,14 @@
     };
 
     xdg.mime.defaultApplications = {
-      "text/html" = "waterfox.desktop";
+    /*"text/html" = "waterfox.desktop";
       "text/xml" = "waterfox.desktop";
       "application/xhtml+xml" = "waterfox.desktop";
       "x-scheme-handler/http" = "waterfox.desktop";
       "x-scheme-handler/https" = "waterfox.desktop";
       "x-scheme-handler/about" = "waterfox.desktop";
-      "x-scheme-handler/unknown" = "waterfox.desktop";
+      "x-scheme-handler/unknown" = "waterfox.desktop";*/
+      "inode/directory" = "thunar.desktop";
     };
 
     environment.systemPackages = with pkgs; [
@@ -66,7 +67,7 @@
         qdirstat
 
         #logitech control
-        solaar
+        #solaar
 
         # launchers
         prismlauncher
@@ -78,9 +79,6 @@
         obs-studio
         kdePackages.kdenlive
         ryubing
-
-        # archipelago
-        archipelago
 
         # vnc viewer
         tigervnc

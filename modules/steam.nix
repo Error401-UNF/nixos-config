@@ -18,6 +18,6 @@
         protonplus
         vscode
         arrpc
-        peacock
+        archipelago
     ];
 }

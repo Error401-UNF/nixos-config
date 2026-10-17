@@ -42,7 +42,6 @@
 
 
     # network
-
     services.gvfs = {
       enable = true;
       package = pkgs.lib.mkForce pkgs.gnome.gvfs;
@@ -53,6 +52,8 @@
       nssmdns4 = true;
       openFirewall = true;
     };
+    services.resolved.enable = true;
+    networking.nameservers = ["1.1.1.1" "8.8.8.8"];
 
 
 

@@ -27,6 +27,8 @@
         enable = true;
         extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
     };
+    virtualisation.docker.enable = true;
+
 
     services.dbus.packages = with pkgs; [
         xfconf
@@ -48,6 +50,7 @@
         direnv
         killall
         openssl
+        docker
 
         # Hyprland
         wayland
