@@ -2,7 +2,7 @@
 
 let
   pname = "waterfox";
-  version = "6.7.5";
+  version = "6.7.6";
 
   runtimeLibs = with pkgs; [
     glibc
@@ -36,7 +36,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://cdn1.waterfox.net/waterfox/releases/${version}/Linux_x86_64/waterfox-${version}.tar.bz2";
-    hash = "sha256-n4Mp7x+Utg8pEoH52o81oO6dWHLDof7526dinsokoLE=";
+    hash = "sha256-kxY7aDUaWKTWZFchm5Xvhv5wZqZSTYG7bKvXR956kFY==";
   };
 
   nativeBuildInputs = [ makeWrapper copyDesktopItems ];

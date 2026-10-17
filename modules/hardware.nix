@@ -20,7 +20,7 @@
         powerOnBoot = true;
       };
       steam-hardware.enable = true;
-      logitech.wireless.enable = true;
+      logitech.wireless.enable = false;
       enableAllFirmware = true;
     };
 

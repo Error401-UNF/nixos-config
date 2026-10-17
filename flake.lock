@@ -800,8 +800,7 @@
         "nixpkgs": "nixpkgs_6",
         "nixunstable": "nixunstable",
         "noctalia": "noctalia",
-        "noctalia-greeter": "noctalia-greeter",
-        "waterfox": "waterfox"
+        "noctalia-greeter": "noctalia-greeter"
       }
     },
     "rust-overlay": {
@@ -852,23 +851,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
-        "type": "github"
-      }
-    },
-    "waterfox": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791892896,
-        "narHash": "sha256-16mIIySjb8PckzbY63uYSmZQeTgKOdF0zEAKCcqdTiQ=",
-        "owner": "BrowserWorks",
-        "repo": "waterfox",
-        "rev": "1de140d004d3fd63a2b63564b2ed4ea26f0adc97",
-        "type": "github"
-      },
-      "original": {
-        "owner": "BrowserWorks",
-        "ref": "current",
-        "repo": "waterfox",
         "type": "github"
       }
     },
