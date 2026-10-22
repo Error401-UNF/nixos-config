@@ -110,7 +110,7 @@
     };
 
     # Localization (Time & Language)
-    time.timeZone = "America/New_York";
+    time.timeZone = "America/New_York"; #"America/Chicago";
 #     services.automatic-timezoned.enable = true; # Automatic timezone setting
     services.geoclue2.enable = true;
     services.geoclue2.enableModemGPS = true;
