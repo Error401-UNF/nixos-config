@@ -46,6 +46,7 @@
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
     boot.initrd.kernelModules = [ "amdgpu" "ntsync" ];
+    boot.kernelParams = ["amdgpu.runpm=0"];
     boot.supportedFilesystems = [ "ntfs" ];
 
     # Enable networking
