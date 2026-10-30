@@ -7,7 +7,7 @@
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
         hyprland.url = "github:hyprwm/Hyprland/v0.57.0";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        noctalia.url = "github:noctalia-dev/noctalia/v5.2.1";
+        noctalia.url = "github:noctalia-dev/noctalia/v5.4.1";
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         arrpc-src = {
