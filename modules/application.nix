@@ -22,7 +22,6 @@
 
         # Development and notes
         kdePackages.kate
-        obsidian
         drawy
 
         # iso writer

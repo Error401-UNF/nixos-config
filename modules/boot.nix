@@ -45,8 +45,11 @@
     boot.growPartition = true;
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
+
+
+    boot.kernelModules = [ "cros_ec" "cros_ec_lpcs" ];
     boot.initrd.kernelModules = [ "amdgpu" "ntsync" ];
-    boot.kernelParams = ["amdgpu.runpm=0"];
+    boot.kernelParams = ["amdgpu.runpm=0" "amdgpu.sg_display=0"];
     boot.supportedFilesystems = [ "ntfs" ];
 
     # Enable networking

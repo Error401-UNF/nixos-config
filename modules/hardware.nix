@@ -9,7 +9,7 @@
       };
 
       amdgpu = {
-        overdrive.enable = true;
+        overdrive.enable = false;
         initrd.enable = true;
         opencl.enable = true;
       };
@@ -65,9 +65,6 @@
         samba # network share
     ];
     services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
-
-
-    boot.kernelModules = [ "cros_ec" "cros_ec_lpcs" ];
 
 
     # Security and Authentication

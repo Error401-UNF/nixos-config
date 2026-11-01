@@ -46,6 +46,7 @@
         # Background Processes
         nil
         udisks
+        jq
         zip
         direnv
         killall
