@@ -2,7 +2,7 @@
 
 let
   pname = "waterfox";
-  version = "6.7.6";
+  version = "6.7.7";
 
   runtimeLibs = with pkgs; [
     glibc
@@ -36,19 +36,21 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://cdn1.waterfox.net/waterfox/releases/${version}/Linux_x86_64/waterfox-${version}.tar.bz2";
-    hash = "sha256-kxY7aDUaWKTWZFchm5Xvhv5wZqZSTYG7bKvXR956kFY==";
+    hash = "sha256-8KHGIAEU2lMJi78twSc60dnuvg2s5MLtM7eFsZlzLWA=";
   };
 
   nativeBuildInputs = [ makeWrapper copyDesktopItems ];
   buildInputs = runtimeLibs;
 
-desktopItems = [
+  desktopItems = [
     (makeDesktopItem {
-      name = "waterfox"; # Generates waterfox.desktop
+      name = "waterfox"; # Generates $out/share/applications/waterfox.desktop
       exec = "waterfox %u";
       icon = "waterfox";
       desktopName = "Waterfox";
       genericName = "Web Browser";
+      comment = "Waterfox Web Browser";
+      startupWMClass = "waterfox";
       categories = [ "Network" "WebBrowser" ];
       mimeTypes = [
         "text/html"
@@ -62,18 +64,30 @@ desktopItems = [
     })
   ];
 
-installPhase = ''
+  installPhase = ''
     runHook preInstall
 
     mkdir -p $out/opt/waterfox $out/bin $out/share/pixmaps
     cp -r * $out/opt/waterfox/
-    cp $out/opt/waterfox/browser/chrome/icons/default/default128.png $out/share/pixmaps/waterfox.png
 
-    # Use --run to set user environment variables dynamically at launch time
+    # Handle desktop icon location
+    if [ -f $out/opt/waterfox/browser/chrome/icons/default/default128.png ]; then
+      cp $out/opt/waterfox/browser/chrome/icons/default/default128.png $out/share/pixmaps/waterfox.png
+    elif [ -f $out/opt/waterfox/browser/icons/mozicon128.png ]; then
+      cp $out/opt/waterfox/browser/icons/mozicon128.png $out/share/pixmaps/waterfox.png
+    fi
+
+    # Wrap the main executable
     makeWrapper $out/opt/waterfox/waterfox $out/bin/waterfox \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
-      --run 'export HOME="''${HOME:-/home/$USER}"' \
-      --run 'export WATERFOX_DATA_DIR="''${HOME}/.waterfox"'
+      --set-default HOME "\$HOME"
+
+    # Also wrap waterfox-bin if present so internal self-exec calls hit wrapped libraries
+    if [ -f $out/opt/waterfox/waterfox-bin ]; then
+      makeWrapper $out/opt/waterfox/waterfox-bin $out/bin/waterfox-bin \
+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
+        --set-default HOME "\$HOME"
+    fi
 
     runHook postInstall
   '';
