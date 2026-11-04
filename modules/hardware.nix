@@ -21,6 +21,7 @@
       };
       steam-hardware.enable = true;
       logitech.wireless.enable = false;
+      xpadneo.enable = true;
       enableAllFirmware = true;
     };
 
@@ -102,6 +103,7 @@
         MOZ_ENABLE_WAYLAND = "1";
         LIBVA_DRIVER_NAME = "radeonsi";
         NIXOS_OZONE_WL = "1";
+        SDL_JOYSTICK_HIDAPI = "0";
         ELECTRON_OZONE_PLATFORM_HINT = "wayland";
         #XCURSOR_PATH = lib.mkForce "$HOME/.icons";
     };

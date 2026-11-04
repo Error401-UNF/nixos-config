@@ -16,7 +16,6 @@
     # proton plus on unstable
     environment.systemPackages = with unstable; [
         protonplus
-        obsidian
         vscode
         arrpc
         archipelago

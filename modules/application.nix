@@ -22,6 +22,7 @@
 
         # Development and notes
         kdePackages.kate
+        (obsidian.override { electron = pkgs.electron_44; })
         drawy
 
         # iso writer

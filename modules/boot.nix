@@ -42,6 +42,9 @@
     boot.loader.grub =  {
         efiSupport = true;
     };
+    boot.extraModprobeConfig = ''
+    options bluetooth disable_ertm=1
+    '';
     boot.growPartition = true;
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
