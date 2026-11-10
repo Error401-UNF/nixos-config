@@ -10,23 +10,18 @@
         noctalia.url = "github:noctalia-dev/noctalia/v5.4.1";
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
-        arrpc-src = {
-            url = "github:OpenAsar/arrpc";
-            flake = false;
-        };
-
         ani-cli-src = {
             url = "github:pystardust/ani-cli/next";
             flake = false;
         };
-        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.6";
+        mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.7";
         creamlinux-installer = {
             url = "github:Novattz/creamlinux-installer";
             flake = false;
         };
     };
 
-    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware,  hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, arrpc-src, creamlinux-installer, anime-games-launcher, ... }@inputs:
+    outputs = { self, nixpkgs, nixunstable, mass-combat-app, nixos-hardware,  hyprland, noctalia, ani-cli-src, nix-cachyos-kernel, creamlinux-installer, anime-games-launcher, ... }@inputs:
     let
         lib = nixpkgs.lib;
         system = "x86_64-linux";
@@ -63,23 +58,6 @@
                 unstable = import nixunstable {
                     system = "x86_64-linux";
                     config.allowUnfree = true;
-                    overlays = [
-                    (final: prev: {
-                        arrpc = (prev.arrpc.overrideAttrs (oldAttrs: rec {
-                        version = "3.7.0";
-                        src = arrpc-src;
-                        npmDepsHash = "sha256-GNXQLOTuu+7QWjx1Y+eaAon70jj7XC3p5a7z7qJOB+Q=";
-                        npmDeps = oldAttrs.npmDeps.overrideAttrs (oldNpmAttrs: {
-                            name = "arrpc-3.7.0-npm-deps";
-                            inherit src;
-                            hash = npmDepsHash;
-                        });
-                       postPatch = (oldAttrs.postPatch or "") + ''
-                        sed -i 's/^\[/\[{"aliases": [], "executables": [{"is_launcher": false, "name": "Silksong", "os": "linux"}], "id": "1030300", "name": "Hollow Knight Silksong"},/' src/process/detectable.json
-                        '';
-                        }));
-                    })
-                    ];
                 };
             };
         };

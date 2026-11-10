@@ -6,6 +6,7 @@
     environment.shellAliases = {
       anime-games-launcher = "WINEDLLOVERRIDES=\"d3d11,dxgi=n,b\" steam-run ${config.programs.anime-games-launcher.package}/bin/anime-games-launcher";
     };
+    services.lact.enable = true;
 
     xdg.mime.defaultApplications = {
       "text/html" = [ "waterfox.desktop" ];

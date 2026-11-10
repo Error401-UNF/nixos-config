@@ -1,11 +1,15 @@
-{pkgs, lib, ... }:
+{pkgs, ... }:
 {
     # Hardware and drivers
     hardware = {
       graphics = {
         enable = true;
         enable32Bit = true;
-        extraPackages = [pkgs.vkd3d];
+        extraPackages = with pkgs; [
+            vkd3d
+            rocmPackages.clr.icd
+            mesa.opencl
+          ];
       };
 
       amdgpu = {
@@ -64,6 +68,8 @@
     environment.systemPackages = with pkgs; [
         upower # power management
         samba # network share
+        vulkan-tools
+        clinfo
     ];
     services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
 
@@ -110,7 +116,7 @@
 
     # Localization (Time & Language)
     time.timeZone = "America/New_York"; #"America/Chicago";
-#     services.automatic-timezoned.enable = true; # Automatic timezone setting
+#    services.automatic-timezoned.enable = true; # Automatic timezone setting
     services.geoclue2.enable = true;
     services.geoclue2.enableModemGPS = true;
     services.geoclue2.enableWifi = true;

@@ -52,6 +52,11 @@
         killall
         openssl
         docker
+        discord-rpc
+        appimage-run
+        glib
+        glibc
+        nix-index
 
         # Hyprland
         wayland
@@ -75,9 +80,6 @@
         dotacat
         fish
         fastfetch
-        glib
-        glibc
-        nix-index
 
         # File Manager
         thunar-volman
@@ -97,11 +99,9 @@
         # Display Detection and Control
         wl-mirror
 
-        # Proton compatability
+        # Games
         mangohud
         gamemode
-
-        # Persona modding
         vkd3d-proton
         protontricks
 
