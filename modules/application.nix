@@ -59,8 +59,6 @@
         # Music
         spotify
 
-        # Discord
-        vesktop
 
         #Drive visuilization
         qdirstat

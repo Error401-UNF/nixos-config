@@ -19,5 +19,6 @@
         vscode
         arrpc
         archipelago
+        vesktop
     ];
 }

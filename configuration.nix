@@ -30,7 +30,7 @@
     users.users.aaronb = {
       isNormalUser = true;
       description = "Aaron Brey";
-      extraGroups = [ "networkmanager" "wheel" "audio" "input" "uinput"];
+      extraGroups = [ "networkmanager" "wheel" "audio" "input" "uinput" "dialout"];
     };
 
 
@@ -41,6 +41,12 @@
       inputs.mass-combat-app.packages.${pkgs.system}.default
       (import inputs.creamlinux-installer { inherit pkgs; })
     ];
+    services.udev.extraRules = ''
+      # Flipper Zero Serial / RPC
+      SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+      # Flipper Zero DFU Mode
+      SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", TAG+="uaccess"
+    '';
     # hyperland
     programs.hyprland = {
       enable = true;

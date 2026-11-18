@@ -47,6 +47,7 @@
         nil
         udisks
         jq
+        tree
         zip
         direnv
         killall
