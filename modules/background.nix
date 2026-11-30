@@ -37,6 +37,7 @@
 
     # allow for non nixed packages/programs
     services.flatpak.enable = true;
+    programs.nix-ld.enable = true;
 
     # pulseaudio
     nixpkgs.config.pulseaudio = true;
@@ -58,6 +59,9 @@
         glib
         glibc
         nix-index
+        python3
+        electron_45
+        llama-cpp-vulkan
 
         # Hyprland
         wayland

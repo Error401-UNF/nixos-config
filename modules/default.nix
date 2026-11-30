@@ -3,6 +3,7 @@
 {
      imports = [
           ./application.nix
+          ./awesomewm.nix
           ./background.nix
           ./font.nix
           ./hardware.nix

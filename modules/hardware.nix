@@ -32,7 +32,7 @@
     # Display server and drivers
     services.xserver = {
       enable = true;
-      videoDrivers = ["amdgpu" "modesetting"];
+      videoDrivers = ["amdgpu"];
       xkb = { # Keymap for X11
         layout = "us";
         variant = "";
@@ -70,6 +70,8 @@
         samba # network share
         vulkan-tools
         clinfo
+        lm_sensors
+        fw-ectool
     ];
     services.power-profiles-daemon.enable = true; # CPU limitations/power profiles
 
@@ -103,15 +105,8 @@
     # Environment Variables
 
     environment.sessionVariables = {
-        # Sets the default Vulkan ICD to AMDVLK.
-        # uncomment for clare if its not fixed
-        # VK_ICD_FILENAMES = "${pkgs.amdvlk}/share/vulkan/icd.d/amd_icd64.json";
-        MOZ_ENABLE_WAYLAND = "1";
-        LIBVA_DRIVER_NAME = "radeonsi";
-        NIXOS_OZONE_WL = "1";
-        SDL_JOYSTICK_HIDAPI = "0";
-        ELECTRON_OZONE_PLATFORM_HINT = "wayland";
-        #XCURSOR_PATH = lib.mkForce "$HOME/.icons";
+      LIBVA_DRIVER_NAME = "radeonsi";
+      SDL_JOYSTICK_HIDAPI = "0";
     };
 
     # Localization (Time & Language)

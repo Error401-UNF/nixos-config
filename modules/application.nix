@@ -65,6 +65,10 @@
 
         #logitech control
         #solaar
+        discord
+#         (discord.override {
+#           withVencord = true;
+#         })
 
         # launchers
         prismlauncher

@@ -52,7 +52,10 @@
 
     boot.kernelModules = [ "cros_ec" "cros_ec_lpcs" ];
     boot.initrd.kernelModules = [ "amdgpu" "ntsync" ];
-    boot.kernelParams = ["amdgpu.runpm=0" "amdgpu.sg_display=0"];
+    boot.kernelParams = [
+    "amdgpu.lockup_timeout=10000"
+    "processor.max_cstate=5"
+    ];
     boot.supportedFilesystems = [ "ntfs" ];
 
     # Enable networking
