@@ -9,11 +9,6 @@
         # Optional: extra flags after `--` on noctalia-greeter-session
         greeter-args = "";
         settings = {
-            cursor = {
-                theme = "cafe32";
-                size = 32;
-                path = "${../icons}";
-            };
             session = {
                 default = "hyprland";
             };
