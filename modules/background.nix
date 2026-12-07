@@ -60,8 +60,11 @@
         glibc
         nix-index
         python3
+
+        # capri
         electron_45
         llama-cpp-vulkan
+
 
         # Hyprland
         wayland

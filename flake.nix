@@ -12,7 +12,7 @@
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         ani-cli-src = {
-            url = "github:pystardust/ani-cli/next";
+            url = "github:pystardust/ani-cli";
             flake = false;
         };
         mass-combat-app.url = "github:Error401-UNF/Mass-Combat-Decider/v0.2.7";

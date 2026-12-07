@@ -1,44 +1,6 @@
 { config, pkgs, lib, ... }:
 
 let
-  # Picom v12+ config with Hyprland-style popin open/close & tiling geometry animations
-  picomConf = pkgs.writeText "picom.conf" ''
-    backend = "glx";
-    vsync = false;
-    use-damage = true;
-    unredir-if-possible = false;
-
-    shadow = true;
-    shadow-radius = 18;
-    shadow-offset-x = -9;
-    shadow-offset-y = -9;
-    shadow-opacity = 0.45;
-
-    fading = true;
-    fade-in-step = 0.07;
-    fade-out-step = 0.07;
-    fade-delta = 4;
-
-    animations = (
-      {
-        triggers = ["open", "show"];
-        preset = "appear";
-        duration = 0.16;
-        scale = 0.87;
-      },
-      {
-        triggers = ["close", "hide"];
-        preset = "disappear";
-        duration = 0.12;
-        scale = 0.87;
-      },
-      {
-        triggers = ["geometry"];
-        preset = "geometry-change";
-        duration = 0.16;
-      }
-    );
-  '';
 
   # Noctalia-inspired dark modern 5x3 card-grid Rofi theme
   rofiKanagawaGrid = pkgs.writeText "kanagawa-grid.rasi" ''
@@ -165,26 +127,26 @@ in
 
   security.pam.services.i3lock.enable = true;
 
-  systemd.services.betterlockscreen = {
-    description = "Lock screen on sleep/suspend with betterlockscreen";
-    before = [ "sleep.target" ];
-    wantedBy = [ "sleep.target" ];
-    serviceConfig = {
-      User = "aaronb";
-      Type = "forking";
-      Environment = [
-        "DISPLAY=:0"
-        "XAUTHORITY=/home/aaronb/.Xauthority"
-      ];
-      ExecStart = "${pkgs.betterlockscreen}/bin/betterlockscreen -l dimblur";
-      TimeoutSec = "infinity";
-    };
-  };
+#   systemd.services.betterlockscreen = {
+#     description = "Lock screen on sleep/suspend with betterlockscreen";
+#     before = [ "sleep.target" ];
+#     wantedBy = [ "sleep.target" ];
+#     serviceConfig = {
+#       User = "aaronb";
+#       Type = "forking";
+#       Environment = [
+#         "DISPLAY=:0"
+#         "XAUTHORITY=/home/aaronb/.Xauthority"
+#       ];
+#       ExecStart = "${pkgs.betterlockscreen}/bin/betterlockscreen -l dimblur";
+#       TimeoutSec = "infinity";
+#     };
+#   };
 
   services.picom = {
     enable = true;
     backend = "glx";
-    vSync = false;
+    vSync = true;
 
     shadow = true;
     shadowOffsets = [ (-9) (-9) ];
@@ -198,25 +160,21 @@ in
       shadow-radius = 18;
       use-damage = true;
       unredir-if-possible = false;
+      blur-method = "dual_kawase";
+      blur-strength = 5;
 
-      animations = [
-        {
-          triggers = [ "open" "show" ];
-          preset = "appear";
-          duration = 0.16;
-          scale = 0.87;
-        }
-        {
-          triggers = [ "close" "hide" ];
-          preset = "disappear";
-          duration = 0.12;
-          scale = 0.87;
-        }
-        {
-          triggers = [ "geometry" ];
-          preset = "geometry-change";
-          duration = 0.16;
-        }
+      shadow-exclude = [
+        "name = 'Capri'"
+        "name = 'Capri on the desktop'"
+        "class_g = 'Capri'"
+      ];
+
+      blur-background-exclude = [
+        "name = 'Capri'"
+        "name = 'Capri on the desktop'"
+        "class_g = 'Capri'"
+        "window_type = 'dock'"
+        "window_type = 'desktop'"
       ];
     };
   };
