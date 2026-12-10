@@ -203,7 +203,6 @@ in
     betterlockscreen
     polybar
     rofi
-    albert
     maim
     xclip
     vicinae

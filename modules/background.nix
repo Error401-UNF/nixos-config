@@ -39,9 +39,6 @@
     services.flatpak.enable = true;
     programs.nix-ld.enable = true;
 
-    # pulseaudio
-    nixpkgs.config.pulseaudio = true;
-
     # all non-gui packages
     environment.systemPackages = with pkgs; [
         # Background Processes
@@ -59,6 +56,7 @@
         glib
         glibc
         nix-index
+        vulnix
         python3
 
         # capri

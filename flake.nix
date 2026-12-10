@@ -2,12 +2,12 @@
     description = "Aaron's NixOS";
 
     inputs = {
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
         nixunstable.url = "github:NixOS/nixpkgs/nixos-unstable";
         nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-        hyprland.url = "github:hyprwm/Hyprland/v0.57.1";
+        hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
         nixos-hardware.url = "github:NixOS/nixos-hardware";
-        noctalia.url = "github:noctalia-dev/noctalia/v5.6.0";
+        noctalia.url = "github:noctalia-dev/noctalia/v5.7.0";
         luciole.url = "github:noctalia-dev/luciole";
         anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";

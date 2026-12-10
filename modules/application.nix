@@ -48,7 +48,7 @@
         cine
         zathura
         audacious
-        pdf4qt
+#         pdf4qt
 
         # System monitor
         btop
