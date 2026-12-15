@@ -54,45 +54,6 @@
                     ];
                 }
             ];
-            # Inside your flake.nix outputs (replace "x86_64-linux" and the path to waterfox-source.json if needed):
-            apps.x86_64-linux.update-waterfox = {
-            type = "app";
-            program = let
-                pkgs = nixpkgs.legacyPackages.x86_64-linux;
-                script = pkgs.writeShellApplication {
-                name = "update-waterfox";
-                runtimeInputs = with pkgs; [ curl jq nix git ];
-                text = ''
-                    SOURCE_FILE="''${1:-./modules/waterfox-source.json}"
-
-                    if [ ! -f "$SOURCE_FILE" ]; then
-                    echo "Error: $SOURCE_FILE not found. Run from your flake directory or pass the path." >&2
-                    exit 1
-                    fi
-
-                    LATEST_TAG=$(curl -fsSL "https://api.github.com/repos/BrowserWorks/waterfox/releases/latest" | jq -r '.tag_name')
-                    LATEST_VERSION="''${LATEST_TAG#v}"
-                    CURRENT_VERSION=$(jq -r '.version' "$SOURCE_FILE")
-
-                    if [ "$LATEST_VERSION" = "$CURRENT_VERSION" ]; then
-                    echo "Waterfox is already at the latest version ($CURRENT_VERSION)."
-                    exit 0
-                    fi
-
-                    URL="https://cdn1.waterfox.net/waterfox/releases/''${LATEST_VERSION}/Linux_x86_64/waterfox-''${LATEST_VERSION}.tar.bz2"
-                    echo "Prefetching Waterfox $LATEST_VERSION..."
-                    HASH=$(nix store prefetch-file --json "$URL" | jq -r '.hash')
-
-                    jq -n --arg version "$LATEST_VERSION" --arg hash "$HASH" \
-                    '{version: $version, hash: $hash}' > "''${SOURCE_FILE}.tmp"
-                    mv "''${SOURCE_FILE}.tmp" "$SOURCE_FILE"
-
-                    git -C "$(dirname "$SOURCE_FILE")" add "$(basename "$SOURCE_FILE")" 2>/dev/null || true
-                    echo "Updated $SOURCE_FILE to $LATEST_VERSION ($HASH)."
-                '';
-                };
-            in "${script}/bin/update-waterfox";
-            };
             specialArgs = {
                 inherit inputs;
                 unstable = import nixunstable {
@@ -100,6 +61,49 @@
                     config.allowUnfree = true;
                 };
             };
+        };
+
+        apps.${system}.update-waterfox = {
+            type = "app";
+            meta.description = "Update modules/waterfox-source.json to the latest Waterfox release";
+            program = let
+                script = pkgs.writeShellApplication {
+                    name = "update-waterfox";
+                    runtimeInputs = with pkgs; [ curl jq nix git ];
+                    text = ''
+                        if [ -n "''${1:-}" ]; then
+                            SOURCE_FILE="$1"
+                        elif [ -f "./modules/waterfox-source.json" ]; then
+                            SOURCE_FILE="./modules/waterfox-source.json"
+                        elif REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null) && [ -f "$REPO_ROOT/modules/waterfox-source.json" ]; then
+                            SOURCE_FILE="$REPO_ROOT/modules/waterfox-source.json"
+                        else
+                            echo "Error: modules/waterfox-source.json not found. Run from your flake directory or pass the path." >&2
+                            exit 1
+                        fi
+
+                        LATEST_TAG=$(curl -fsSL "https://api.github.com/repos/BrowserWorks/waterfox/releases/latest" | jq -r '.tag_name')
+                        LATEST_VERSION="''${LATEST_TAG#v}"
+                        CURRENT_VERSION=$(jq -r '.version' "$SOURCE_FILE")
+
+                        if [ "$LATEST_VERSION" = "$CURRENT_VERSION" ]; then
+                            echo "Waterfox is already at the latest version ($CURRENT_VERSION)."
+                            exit 0
+                        fi
+
+                        URL="https://cdn1.waterfox.net/waterfox/releases/''${LATEST_VERSION}/Linux_x86_64/waterfox-''${LATEST_VERSION}.tar.bz2"
+                        echo "Prefetching Waterfox $LATEST_VERSION..."
+                        HASH=$(nix store prefetch-file --json "$URL" | jq -r '.hash')
+
+                        jq -n --arg version "$LATEST_VERSION" --arg hash "$HASH" \
+                            '{version: $version, hash: $hash}' > "''${SOURCE_FILE}.tmp"
+                        mv "''${SOURCE_FILE}.tmp" "$SOURCE_FILE"
+
+                        git -C "$(dirname "$SOURCE_FILE")" add "$(basename "$SOURCE_FILE")" 2>/dev/null || true
+                        echo "Updated $SOURCE_FILE to $LATEST_VERSION ($HASH)."
+                    '';
+                };
+            in "${script}/bin/update-waterfox";
         };
     };
 }
