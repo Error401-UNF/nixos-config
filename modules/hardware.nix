@@ -80,7 +80,7 @@
     services.fprintd.enable = true;
     security.polkit.enable = true;
     # turn fngerprint to non blocking for login and greetd
-    security.pam.services.login.fprintAuth = false;
+    security.pam.services.login.fprintAuth = true;
     security.pam.services.greetd.fprintAuth = true;
 
     # Printing
@@ -110,8 +110,8 @@
     };
 
     # Localization (Time & Language)
-    time.timeZone = "America/New_York"; #"America/Chicago";
-#    services.automatic-timezoned.enable = true; # Automatic timezone setting
+    time.timeZone = "America/Chicago"; #"America/New_York";
+    #services.automatic-timezoned.enable = true; # Automatic timezone setting
     services.geoclue2.enable = true;
     services.geoclue2.enableModemGPS = true;
     services.geoclue2.enableWifi = true;

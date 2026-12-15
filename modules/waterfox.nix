@@ -2,7 +2,8 @@
 
 let
   pname = "waterfox";
-  version = "6.7.9";
+  sourceInfo = builtins.fromJSON (builtins.readFile ./waterfox-source.json);
+  inherit (sourceInfo) version hash;
 
   runtimeLibs = with pkgs; [
     glibc
@@ -36,7 +37,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://cdn1.waterfox.net/waterfox/releases/${version}/Linux_x86_64/waterfox-${version}.tar.bz2";
-    hash = "sha256-tSjMpelqLZZ2sCEnfBy2MvnhDb+ifoRYZieHVODIxbY=";
+    inherit hash;
   };
 
   nativeBuildInputs = [ makeWrapper copyDesktopItems ];
@@ -44,7 +45,7 @@ stdenv.mkDerivation {
 
   desktopItems = [
     (makeDesktopItem {
-      name = "waterfox"; # Generates $out/share/applications/waterfox.desktop
+      name = "waterfox";
       exec = "waterfox %u";
       icon = "waterfox";
       desktopName = "Waterfox";
@@ -80,13 +81,17 @@ stdenv.mkDerivation {
     # Wrap the main executable
     makeWrapper $out/opt/waterfox/waterfox $out/bin/waterfox \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
-      --set-default HOME "\$HOME"
+      --set-default HOME "\$HOME" \
+      --set MOZ_LEGACY_PROFILES 1 \
+      --set MOZ_ALLOW_DOWNGRADE 1
 
     # Also wrap waterfox-bin if present so internal self-exec calls hit wrapped libraries
     if [ -f $out/opt/waterfox/waterfox-bin ]; then
       makeWrapper $out/opt/waterfox/waterfox-bin $out/bin/waterfox-bin \
         --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
-        --set-default HOME "\$HOME"
+        --set-default HOME "\$HOME" \
+        --set MOZ_LEGACY_PROFILES 1 \
+        --set MOZ_ALLOW_DOWNGRADE 1
     fi
 
     runHook postInstall
