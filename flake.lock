@@ -23,11 +23,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797946511,
-        "narHash": "sha256-+x9fwQzvI7MWYGjaESSfippa73ccla7W4aZKmm907kc=",
+        "lastModified": 1797968247,
+        "narHash": "sha256-yfWUIWRoaEm5Cxqos7mk6d5aVQ7FbAjoFrJXO4cYyco=",
         "owner": "an-anime-team",
         "repo": "anime-games-launcher",
-        "rev": "ab5265be442015ce22244249eaf6298997ec66c7",
+        "rev": "b6a71556cd75d54063405d7aadb03b392e851c29",
         "type": "github"
       },
       "original": {
@@ -475,11 +475,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797955049,
-        "narHash": "sha256-MHPwNEP3DYT35R9W+cGF3UjtzeyVZr9/WWnORVtvD5k=",
+        "lastModified": 1797970222,
+        "narHash": "sha256-c3d3sPrJdvZdQvX9t0ldSsoyZvVbfnsw3Aw7dfHZaFY=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "d6330ae134049b4e830cea478a254176ae5d0af1",
+        "rev": "08f992f713962ef8c0be52b3f862d61692b17686",
         "type": "github"
       },
       "original": {
