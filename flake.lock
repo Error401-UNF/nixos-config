@@ -32,7 +32,6 @@
       },
       "original": {
         "owner": "an-anime-team",
-        "ref": "next",
         "repo": "anime-games-launcher",
         "type": "github"
       }

@@ -2,7 +2,10 @@
 
 {
     # all programs with gui's
-    programs.anime-games-launcher.enable = true;
+    programs.anime-games-launcher = {
+      enable = true;
+      api.bundleSteamRun = false;
+    };
     services.lact.enable = true;
 
     xdg.mime.defaultApplications = {

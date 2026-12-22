@@ -11,7 +11,7 @@
         luciole.url = "github:noctalia-dev/luciole";
         anime-games-launcher = {
             url = "github:an-anime-team/anime-games-launcher";
-            follows = "nixpkgs";
+#             follows = "nixpkgs";
         };
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         ani-cli-src = {
