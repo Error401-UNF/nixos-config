@@ -58,6 +58,7 @@
         nix-index
         vulnix
         python3
+        steam-run
 
         # capri
         electron_45
