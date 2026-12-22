@@ -9,7 +9,10 @@
         nixos-hardware.url = "github:NixOS/nixos-hardware";
         noctalia.url = "github:noctalia-dev/noctalia/v5.7.0";
         luciole.url = "github:noctalia-dev/luciole";
-        anime-games-launcher.url = "github:an-anime-team/anime-games-launcher/next";
+        anime-games-launcher = {
+            url = "github:an-anime-team/anime-games-launcher";
+            follows = "nixpkgs";
+        };
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
         ani-cli-src = {
             url = "github:pystardust/ani-cli";
