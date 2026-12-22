@@ -46,11 +46,6 @@
                                 runtimeInputs = old.runtimeInputs ++ [ final.botan3 ];
                             });
                         })
-                        (final: prev: {
-                            anime-games-launcher = prev.writeShellScriptBin "anime-games-launcher" ''
-                            exec ${prev.steam-run}/bin/steam-run ${inputs.anime-games-launcher.packages.${prev.stdenv.hostPlatform.system}.anime-games-launcher}/bin/anime-games-launcher "$@"
-                            '';
-                        })
                     ];
                 }
             ];
