@@ -41,7 +41,7 @@
     options bluetooth disable_ertm=1
     '';
     boot.growPartition = true;
-    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
+    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-lts;
 
 
 
