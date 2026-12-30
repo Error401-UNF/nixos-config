@@ -48,6 +48,7 @@
         cine
         zathura
         audacious
+        mediawriter
 #         pdf4qt
 
         # System monitor
