@@ -53,7 +53,6 @@
     networking.networkmanager.enable = true;
     networking.networkmanager.package = unstable.networkmanager;
     networking.firewall.enable = true;
-    networking.firewall.allowedTCPPorts = [ 38281 ];
 
     networking.networkmanager.dispatcherScripts = [
     {

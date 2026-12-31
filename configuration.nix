@@ -20,11 +20,10 @@
     # global nix settings
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
     nix.nixPath = [
-    ''
       "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
       "nixos-config=/home/aaronb/nixos-config/configuration.nix"
       "/nix/var/nix/profiles/per-user/root/channels"
-  '' ];
+    ];
 
     # Define a user account. Don't forget to set a password with ‘passwd’.
     users.users.aaronb = {
